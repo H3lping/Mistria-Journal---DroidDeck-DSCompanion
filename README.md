@@ -2,25 +2,25 @@
 
 A bottom-screen field guide for **Fields of Mistria** on DroidDeck. Keep the game on the upper screen while you check a birthday, plan a harvest or cross off chores below.
 
-**Experimental v0.1.0 · Awaiting handheld testing**
+**Experimental v0.2.1**
 
-**Who wrote the code?** OpenAI’s ChatGPT (Codex) generated the initial companion code. Matthew Jensen created the project, directs its features and manages testing and releases. See [Credits](CREDITS.md).
+**Helping** created and maintains Mistria Journal, directs its features and handles testing and releases. **OpenAI’s ChatGPT (Codex) generated the companion code.** See [Credits](CREDITS.md).
 
 ## What you can try
 
 | Tab | How to use it |
 | --- | --- |
-| Today | Set the season and day, check the upcoming birthday and tap any of eight daily chores to mark or undo it. |
-| Gifts | Browse birthdays for the selected season or switch to the alphabetical list. Some entries only have a birthday. |
-| Crops | Enter growth and regrowth times from the seed packet. Check harvest dates and the last planting day for the season. |
+| Today | Check the next birthday, open the seasonal crop collection and review pinned items. |
+| Friends | Browse seasonal birthdays or switch to the alphabetical list for gift suggestions. |
+| Museum | Track 20 items across four seasonal crop sets. Tap an item for growing tips, use the star to pin it and tap Missing or Donated to update its status. |
 
-Set the date manually. The companion attempts to keep your settings and checks locally. If you see **Session only**, expect them to disappear when the session ends. Persistence on DroidDeck remains unverified.
+Tap the date to open the calendar. Use the arrows to move one day at a time. Dates and donations are manual. The journal saves its settings locally when storage is available. **Session only** means changes may disappear when you close it.
 
-The prototype reads no live game data and makes no game-save changes. Steam Cloud stays with Steam and DroidDeck. The museum guide and automatic tracking are future work.
+The game’s HUD stays on the upper screen. The journal leaves game saves and Steam Cloud alone.
 
-## Try the experimental build
+## Live tracking plans
 
-This documentation starter contains no installable package. If you already have the separate `Mistria-Journal.ddcompanion` file, use the [manual testing guide](TESTING.md). The first question is whether DroidDeck Preview can import and display the page on an AYN Thor Max. Other dual-screen devices are design targets. No device compatibility has been confirmed here.
+A future version may use DroidDeck to install a game-side mod automatically if needed to read the calendar and museum donations. The goal is read-only access with manual tracking available offline. Version 0.2.1 includes no game-side mod.
 
 ## Project guide
 
@@ -28,6 +28,6 @@ This documentation starter contains no installable package. If you already have 
 - [Feature specifications](docs/FEATURES.md) describe the museum flow, seasonal filters and longer-term ideas.
 - [Development requirements](docs/DEVELOPMENT.md) cover screen scaling, research, data and performance.
 - [Changelog](CHANGELOG.md) tracks the prototype separately from documentation.
-- [Testing](TESTING.md) includes a repeatable checklist and blank report.
+- [Testing](TESTING.md) contains the original v0.1.0 checklist and a blank report. The chores and crop calculator checks apply only to older builds.
 
 Use the repository’s Issues tab for bugs, feature requests, guide corrections and device reports. Remove identifying details from screenshots. This is an independent fan project. No project license has been selected.

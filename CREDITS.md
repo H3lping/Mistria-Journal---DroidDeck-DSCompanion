@@ -4,7 +4,7 @@
 
 **OpenAI’s ChatGPT (Codex) generated the original v0.1.0 companion code and drafted these starter documents.** The prototype manifest uses the author name Codex.
 
-**Matthew Jensen** conceived Mistria Journal, chose its features and serves as the maintainer. He coordinates hands-on testing, evaluates feedback and decides what to release. These responsibilities do not imply a completed test run.
+**Helping** created and maintains Mistria Journal, sets feature priorities, coordinates hardware testing and decides what to release.
 
 Keep the disclosure visible in the README and future About screen. Credit future human contributors individually and describe AI assistance accurately as the code evolves.
 
