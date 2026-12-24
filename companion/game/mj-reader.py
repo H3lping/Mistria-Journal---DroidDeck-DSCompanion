@@ -138,4 +138,6 @@ def watch(pid):
         if not emit(s):break
         time.sleep(5)
 
-if __name__=='__main__':watch(int(sys.argv[1]))
+if __name__=='__main__':
+    time.sleep(3)  # Give the game a head start before scanning the vault.
+    watch(int(sys.argv[1]))

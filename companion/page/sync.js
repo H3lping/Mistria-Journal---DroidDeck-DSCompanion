@@ -5,12 +5,41 @@ function dateControls(){
 function sampleStock(list){
  return [...new Set([...Object.keys(giftIDs),...names])].filter(n=>matches(list,n)).slice(0,8).join(' · ')||'—'
 }
+let launchCheck=''
+function launchNote(){
+ if(snap)return ''
+ const advice={
+  'Reader missing':'Reader missing. Exit the game and re-enable the Linux package.',
+  'No Python 3':'Python 3 unavailable. The manual journal still works.',
+  'Starting Python':'Reader starting. If this persists, check the Linux installation.',
+  'Installed · no start':'No reader start detected. Check Steam launch options and restart the game.',
+  'Old marker':'No recent update. Fully restart the game with the companion enabled.',
+  'Marker unreadable':'Cannot read the status file. Check game file access and re-enable the package.'
+ }
+ const note=advice[marker]
+ return note?'<section><b>Manual journal</b><p>'+note+'</p></section>':''
+}
+async function inspectLaunch(){
+ const dd=window.droiddeck
+ if(!dd?.readGameFile)return
+ const checks=[]
+ for(const [file,tag] of [['mj-start.sh','game_pid=$$'],['mj-reader.py','Give the game a head start']]){
+  let result='unreadable'
+  try{
+   const bytes=await Promise.race([dd.readGameFile(file),new Promise((_,reject)=>setTimeout(reject,2500))])
+   result=new TextDecoder().decode(bytes).includes(tag)?'P2':'check version'
+  }catch{}
+  checks.push(file+' · '+result)
+ }
+ launchCheck=checks.join('<br>')
+ refresh()
+}
 function syncInfo(){
  const label=snap?.Slot||'No slot',d=snap?.Date
  const date=d==null?'Unavailable':seasons[Math.floor(d/28)]+' '+(d%28+1)
  const total=snap?.Crops?snap.Crops.length+'/409':'Unknown'
  const info=state.autoDate?(d==null?'Waiting for date · using manual date':'Following newest saved date'):'Manual date selected'
- return '<section><div class=row><b>'+bridge+'</b><small style="overflow-wrap:anywhere">'+label+'</small></div><div class=row>Saved date · '+date+'<span>Museum · '+total+'</span></div><div class="row wrap">'+dateControls()+btn('Museum · '+(state.autoMuseum?'Auto':'Manual'),'toggleSync()',state.autoMuseum?'active':'')+'</div><small>'+info+'</small><div class=row><small>'+runtime+'</small><small>'+marker+'</small></div><small>Linux · '+transport+' · Saves '+(snap?.matched??0)+'/'+(snap?.seen??0)+' matched</small></section>'+ (snap?.Status==='Save read'?'<section><b>Saved supplies · experimental</b><p>'+stockInfo()+'</p><p><b>Pockets</b> ' +sampleStock(snap.bag)+'</p><p><b>Chests</b> '+sampleStock(snap.chest)+'</p><small>Up to eight examples per source. Only recognized gifts and museum items are counted. Chest coverage may be partial.</small></section><section><b>Date fields</b>'+(snap.clock.map(([k,v])=>'<div class=row><small>'+k+'</small><strong>'+v+'</strong></div>').join('')||'<p>No known clock fields</p>')+'</section>':'')
+ return launchNote()+'<section><div class=row><b>'+bridge+'</b><small style="overflow-wrap:anywhere">'+label+'</small></div><div class=row>Saved date · '+date+'<span>Museum · '+total+'</span></div><div class="row wrap">'+dateControls()+btn('Museum · '+(state.autoMuseum?'Auto':'Manual'),'toggleSync()',state.autoMuseum?'active':'')+'</div><small>'+info+'</small><div class=row><small>'+runtime+'</small><small>'+marker+'</small></div><small>Linux · '+transport+' · Saves '+(snap?.matched??0)+'/'+(snap?.seen??0)+' matched</small></section>'+ (snap?.Status==='Save read'?'<section><b>Saved supplies · experimental</b><p>'+stockInfo()+'</p><p><b>Pockets</b> ' +sampleStock(snap.bag)+'</p><p><b>Chests</b> '+sampleStock(snap.chest)+'</p><small>Up to eight examples per source. Only recognized gifts and museum items are counted. Chest coverage may be partial.</small></section><section><b>Date fields</b>'+(snap.clock.map(([k,v])=>'<div class=row><small>'+k+'</small><strong>'+v+'</strong></div>').join('')||'<p>No known clock fields</p>')+'</section>':'')
 }
 function toggleSync(){state.autoMuseum=!state.autoMuseum;draw()}
 function donations(){return state.autoMuseum&&snap?.Crops?snap.Crops:state.donated}
@@ -54,7 +83,7 @@ async function poll(){
  const before=marker
  try{
  const r=JSON.parse(new TextDecoder().decode(await window.droiddeck.readGameFile('MistriaJournal.status.json')))
- if(['Starting Python','No Python 3','Installed'].includes(r.stage))marker=r.stage==='Installed'?'Installed · no start':r.stage
+ if(['Starting Python','No Python 3','Installed','Reader missing'].includes(r.stage))marker=r.stage==='Installed'?'Installed · no start':r.stage
  else if(!Number.isFinite(r.at)||Math.abs(Date.now()-r.at*1000)>15000)marker='Old marker'
  else if(['Linux reader'].includes(r.stage)){
  marker=r.stage

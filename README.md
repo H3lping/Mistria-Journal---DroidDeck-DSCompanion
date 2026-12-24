@@ -1,28 +1,28 @@
 # Mistria Journal for DroidDeck · Linux
 
-**v0.4.0 Preview 1 · Native Linux build of Fields of Mistria · Steam app 2142790**
+**v0.4.0 Preview 2 · Native Linux build of Fields of Mistria · Steam app 2142790**
 
-> **Launch issue under investigation** — A player reported that Fields of Mistria stopped launching while testing this preview. The cause is unconfirmed. To recover, remove the journal command from Steam Launch Options, restore any earlier options and disable the companion. Try a normal launch before testing again. A missing or inaccessible `mj-start.sh` can prevent Steam from starting the game.
+> **Upgrading?** Replace the old Steam launch option with the [guarded command below](#install-and-set-steam-launch-options). It lets Steam start the game directly if the script is absent or unreadable.
 
 [Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases) · [Testing and troubleshooting](TESTING.md) · [Changelog](CHANGELOG.md)
 
 Mistria Journal puts birthdays, gift ideas and missing museum donations on the lower touchscreen. The entire game HUD stays on the top screen.
 
-**Tested in DroidDeck Preview on an AYN Thor Max.** Earlier Linux previews successfully read local saves and matched the player's museum crop donations. This version passed simulated tests. The expanded museum, automatic date rollover and inventory highlights still need confirmation on hardware. This package targets native Linux. Windows and Proton are outside its scope.
+**Tested in DroidDeck Preview on an AYN Thor Max.** Earlier Linux previews successfully read local saves and matched the player's museum crop donations. Helping confirmed that the guarded command restored startup. Preview 2 has passed local launch tests and still needs device verification. The expanded museum, automatic date rollover and inventory highlights still need confirmation on hardware. This package targets native Linux. Windows and Proton are outside its scope.
 
 ## Install and set Steam launch options
 
-1. Fully exit Fields of Mistria. Download **`Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion`** from the release assets. Leave it packaged. GitHub’s automatic source archives are for development.
+1. Fully exit Fields of Mistria. Download **`Mistria-Journal-v0.4.0-preview.2-Linux.ddcompanion`** from the release assets. Leave it packaged. GitHub’s automatic source archives are for development.
 2. Place the file in `Download/DroidDeck/Companions/`. In DroidDeck Preview, open **Companion → Packages → All companions**, import the file and enable it for Fields of Mistria. Allow game file reads.
-3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. For testers only, first confirm that the game folder contains `mj-start.sh` beside the game. If it is missing, leave the journal command out. Otherwise use this line exactly once.
+3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. Replace the old journal line with this single line.
 
 ```sh
-sh ./mj-start.sh %command%
+sh -c 'if [ -r ./mj-start.sh ]; then exec sh ./mj-start.sh "$@"; else exec "$@"; fi' -- %command%
 ```
 
 4. Launch from Steam through DroidDeck. Open the companion and tap **⚙**. Look for **Linux reader**, **Save read** and the expected saved date. The Linux environment needs Python 3 for save tracking.
 
-**Upgrading from the Linux preview?** Keep the same command. It runs the installed script, which starts the local reader and passes Steam’s original command to the game. If you disable or remove the package, restore your previous launch options **before starting the game again**. If the box was previously empty, clear it.
+If the script is missing, Steam starts normally without automatic tracking. Re-enable the package with the game closed, then check **⚙ → Run check** for P2 beside both files. Restore your previous options if uninstalling permanently.
 
 ## Using the journal
 

@@ -7,15 +7,15 @@
 From the repository root, run the following with Python 3 on Linux.
 
 ```sh
-(cd companion && python3 -m zipfile -c ../Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion companion.json game page)
-python3 -m zipfile -t Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion
+(cd companion && python3 -m zipfile -c ../Mistria-Journal-v0.4.0-preview.2-Linux.ddcompanion companion.json game page)
+python3 -m zipfile -t Mistria-Journal-v0.4.0-preview.2-Linux.ddcompanion
 ```
 
 Keep the manifest at the archive root. Package only the nine tracked files from a clean companion directory. Exclude runtime data and caches. Keep the initial marker at its Installed value. See [Steam setup](../README.md#install-and-set-steam-launch-options).
 
 ## Linux reader
 
-Steam runs `sh ./mj-start.sh %command%`. The script starts the Python 3 reader in the background and executes the original command. Every five seconds the helper checks `FieldsOfMistria/saves` under `~/.local/share` and, when set, `$XDG_DATA_HOME`. It selects the newest matching regular file by modification time across farms and decodes the compressed vault when the selected file changes.
+The guarded Steam command starts the game directly if the launch script is unreadable. Otherwise it runs the script. Reader setup runs in a background subshell and scanning waits three seconds. The script starts the Python 3 reader in the background and executes the original command. Every five seconds the helper checks `FieldsOfMistria/saves` under `~/.local/share` and, when set, `$XDG_DATA_HOME`. It selects the newest matching regular file by modification time across farms and decodes the compressed vault when the selected file changes.
 
 The helper reads saves without modifying them. It writes a local `MistriaJournal.status.json` in the game directory with timestamps, status, slot filename, counts, numeric clock fields and recognized item IDs. The journal reads it via DroidDeck’s game file bridge. The snapshot can persist after exit. No network listener is required.
 

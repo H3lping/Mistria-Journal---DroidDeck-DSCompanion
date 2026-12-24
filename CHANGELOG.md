@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0-preview.2 · Linux
+
+Move reader startup into the background and delay vault scanning by three seconds. Add helper version checks in Settings and manual-mode guidance. Use the [guarded Steam command](README.md#install-and-set-steam-launch-options) even if upgrading. The companion cannot change Steam options itself.
+
 ## v0.4.0-preview.1 · Linux
 
 - Added tappable profiles for 34 characters with loved and liked gifts.
@@ -8,7 +12,7 @@
 - Today lists outstanding seasonal donations and hides year-round items.
 - Moved Check and sync settings to ⚙. The top-screen HUD stays in place.
 
-Install the Linux companion and use `sh ./mj-start.sh %command%` in [Steam launch options](README.md#install-and-set-steam-launch-options). Hardware verification of this preview is pending.
+Use the current [Steam setup](README.md#install-and-set-steam-launch-options) for Linux previews.
 
 ## 0.3.0 previews 3–6 · Linux
 

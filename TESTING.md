@@ -4,6 +4,9 @@
 
 ## What has been tested
 
+- **Startup recovery on Thor** — Helping reported that the guarded Steam command restored game startup. The original failure remains unconfirmed. A successful game launch alone does not prove the save reader started.
+- **0.4.0-preview.2 on Linux** — A stand-in game preserved arguments and exit status with the package off, reader missing, status file missing, Python absent, reader failing and reader running. A simulated bridge verified both P2 labels and saved date display. Hardware verification pending.
+
 - **Earlier builds on AYN Thor Max** — Helping tested in DroidDeck Preview, including build 0.8.0085. The journal reported 538 × 405 CSS pixels. Tabs worked and preferences survived a restart. Native dropdowns crashed an early build and were removed.
 - **Linux reader on Thor** — Preview 4 reported 9/9 matching saves. Helping confirmed the museum crop progress. The old estimate showed Spring 1 while the HUD showed Spring 15. Preview 5 exposed 1,209,600 elapsed seconds in both calendar fields. Preview 6 changed the date calculation. Day rollover remains unconfirmed on hardware.
 - **0.4.0-preview.1 in Chromium** — Synthetic save data exercised pocket and chest recognition, donation matching, seasonal filtering and settings persistence. All 34 profiles and 82 sets rendered at 320 × 240, 538 × 405, 640 × 360, 960 × 720 and 1080 × 810. These are simulated viewport tests. The installed game version on Thor is unknown.

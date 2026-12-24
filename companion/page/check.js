@@ -2,7 +2,7 @@ const files=['Maybe.toml','asset_packs.toml','audio/Master.meta.toml','audio/Str
 let running=false,results=[],statusText='Ready'
 function report(){
  const dd=window.droiddeck,app=Number(dd?.info?.appId)||'Unknown'
- return '<div class=row><h2>Journal 0.4 P1 · '+innerWidth+' × '+innerHeight+'</h2>'+btn('Run check','scan()')+'</div><section><div class=row>Steam app <b>'+app+'</b></div><div class=row>File access <b>'+(!dd?'No bridge':dd.info?.gameFiles?'Enabled':dd.info?.gameFiles===false?'Disabled':'Unknown')+'</b></div></section><div class=row><strong>'+statusText+'</strong><small>Read only</small></div><section>'+files.map((file,i)=>'<div class=row><span>'+file+'</span><b>'+ (results[i]||'—')+'</b></div>').join('')+'</section><small>Follows the newest file across all farms.</small>'
+ return '<div class=row><h2>Journal 0.4 P2 · '+innerWidth+' × '+innerHeight+'</h2>'+btn('Run check','scan()')+'</div><section><div class=row>Steam app <b>'+app+'</b></div><div class=row>File access <b>'+(!dd?'No bridge':dd.info?.gameFiles?'Enabled':dd.info?.gameFiles===false?'Disabled':'Unknown')+'</b></div></section><div class=row><strong>'+statusText+'</strong><small>Read only</small></div><section>'+files.map((file,i)=>'<div class=row><span>'+file+'</span><b>'+ (results[i]||'—')+'</b></div>').join('')+'</section><p class=dim>'+launchCheck+'</p><small>Follows the newest file across all farms.</small>'
 }
 async function scan(){
  if(running)return
@@ -12,7 +12,7 @@ async function scan(){
  else if(dd.info?.gameFiles===false)statusText='Permission off'
  else if(dd.info?.appId && Number(dd.info.appId)!==2142790)statusText='Wrong game'
  else {
- poll();probeRuntime();running=true;statusText='Checking…'
+ poll();probeRuntime();inspectLaunch();running=true;statusText='Checking…'
  if(tab===3&&!cal)draw()
  for(let file of files){
  let timer
