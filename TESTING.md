@@ -1,49 +1,46 @@
-# Manual testing guide
+# Testing Mistria Journal
 
-[Project overview](README.md) · [Device report](.github/ISSUE_TEMPLATE/device_report.md)
+[Overview](README.md)
 
-**No device results are recorded here.** Copy this checklist for each run. Use Pass, Fail, Blocked or Not run. Record observations separately from the expected behavior.
+## Evidence so far
 
-## Start with import
+Helping reported working tabs, crashes when opening native dropdowns in the original build, and settings surviving a restart in a subsequent build. The original dropdowns were removed. The 0.2.2 Thor photo showed a 538 × 405 CSS viewport, app 2142790, file permission enabled and four readable files. The reported DroidDeck Preview build was 0.8.0085 (7073a22). The exact installed game version is unknown.
 
-1. Record your handheld model, Android version, DroidDeck build, Fields of Mistria version and companion version. Note whether the game launches with the companion off.
-2. Place the separate, unextracted `Mistria-Journal.ddcompanion` in `Download/DroidDeck/Companions/`. The documentation ZIP cannot be imported.
-3. In DroidDeck Preview, open **Companion → Packages → All companions**. Locate the imported file, install it and enable Mistria Journal for Fields of Mistria. Record different menu labels if present.
-4. Launch or reopen the game. Check whether the bottom panel appears automatically and whether you can open it manually. Report these separately.
-5. If blocked, capture the exact message, file extension and last visible screen. Mark dependent checks Blocked. Avoid clearing app data while investigating.
-
-## Functional checks
-
-| ID | Action | Expected behavior to check |
-| --- | --- | --- |
-| T01 | Open each tab and scroll to its final control | Text fits and every control can be reached without horizontal scrolling |
-| T02 | Set Spring 28, tap next, then previous | Summer 1 appears, followed by Spring 28 |
-| T03 | Select Spring 4 | Today identifies Ryis as the birthday for the selected day |
-| T04 | Toggle one unchecked chore, advance a day and return | Count increases by one. Each date retains its own state. Undo restores the original count |
-| T05 | Open Gifts, switch to Show all A–Z and back | Alphabetical list includes other seasons. Returning restores the selected season |
-| T06 | Set Spring 1, growth 4, regrowth 3 | Harvest days are 5, 8, 11, 14, 17, 20, 23 and 26 |
-| T07 | Set growth 4 and regrowth Once on Spring 24, then Spring 25 | First case yields day 28. Second case warns that it is too late |
-| T08 | Touch the panel while moving in game | Top-screen controls still respond. No double taps or accidental game actions |
-| T09 | Sleep and resume, then switch panels and return | Check responsiveness, rendering, game focus and retained selections |
-| T10 | Note date, checks and crop settings. Close fully and reopen | Record exactly what survived and whether Session only appeared. Persistence is unconfirmed |
-| T11 | Compare the same scene with the companion off and on | Note stutter, frame rate, heat, battery drain or crashes. Label estimates and record duration |
-
-## Screen coverage
-
-Start on the AYN Thor Max. Repeat on other available dual-screen devices or simulated viewports. Label simulations separately. Include a screenshot of the entire lower panel with the longest gift name visible and another of the crop dates. Note clipping, missed taps, excessive empty space and the effect of changing display scale. Restore the previous setting afterward.
-
-## Blank run record
-
-| Field | Observation |
+| File | Bytes shown |
 | --- | --- |
-| Date and tester alias | |
-| Device and Android version | |
-| Game, DroidDeck and journal builds | |
-| Physical panel resolution and usable viewport if known | |
-| Scaling, orientation and actual hardware or simulation | |
-| Import, automatic display and manual opening | |
-| Test IDs and outcomes | |
-| Exact error, reproduction steps and frequency | |
-| Screenshots, issue links and retest details | |
+| Maybe.toml | 1182 |
+| asset_packs.toml | 76 |
+| audio/Master.meta.toml | 105 |
+| audio/Streamed.meta.toml | 128 |
 
-Use [Bug report](.github/ISSUE_TEMPLATE/bug_report.md) for a reproducible fault. Crop personal information out of attachments. Do not attach saves, credentials or private logs.
+The 0.3 preview reader ran against synthetic data packed by NPC Studio’s vaultc. Local tests checked truncation, choosing the newest numbered slot, excluding backups, and mapping a sample date and two crops. Chromium tests used simulated messages at 320 × 240, 538 × 405, 640 × 360, 960 × 720 and 1080 × 810. These tests do not verify Windows startup, DroidDeck transport or a real farm.
+
+## Thor follow-up
+
+Helping’s Preview 1 screenshots show 538 × 405, Steam app 2142790 and 4/4 configuration reads. The panel showed Waiting for helper, no slot and unknown date and sets. The visible Spring 15 was the manual date. No automatic update has been verified.
+
+## Preview 2 handheld run
+
+- [ ] Keep the previous package. Confirm the game boots with the companion off.
+- [ ] Enable the preview while the game is closed. Start it once. If launch fails, disable the package before retrying.
+- [ ] Open Check. Report the helper status separately from the 4-file check. Run check checks the installation and looks for Windows and Linux runtime files. Runtime clues alone cannot prove which binary launched.
+- [ ] Save normally in the farm you want to test. Wait 10–15 seconds. Record the slot, journal date estimate and crop count. Compare against the actual game.
+- [ ] If the correct file is selected, tap Follow newest save. Check a known donated item and a known missing one. Save after the next donation or sleep and check for changes.
+- [ ] Switch back to manual and confirm your own marks remain. Check pins, sleep/resume, touch scrolling, controller focus and upper-screen HUD.
+
+## Troubleshooting
+
+| Message | What it means |
+| --- | --- |
+| Installed · no start | The package marker exists but the helper has not updated it. Fully exit the game and launch with the companion already enabled. |
+| Marker unreadable | Check file permission and whether the update installed. |
+| No link settings / File only | The helper can still send updates through the local status file. |
+| No save folder | The helper started but could not find the expected Windows save directory. |
+| Old marker | The last heartbeat is stale. Check that the helper is still running. |
+| Waiting for helper | No valid message received. Check build, full relaunch and Windows/Proton use. |
+| No game-N.sav found | The helper connected but found no matching file in its save directory. |
+| Unknown save format | The reader could not recognize the expected data. Keep manual mode. |
+| Save read | At least one field parsed. Check both values before relying on them. |
+| Helper idle | Recently connected but no update for 18 seconds. Manual mode resumes. |
+
+Record device, game and DroidDeck versions, screenshot, test step, expected and actual result. Mark untested steps explicitly. Use [the device report](.github/ISSUE_TEMPLATE/device_report.md).

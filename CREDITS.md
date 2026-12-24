@@ -18,3 +18,9 @@ Keep the disclosure visible in the README and future About screen. Credit future
 Guide data can change. Report discrepancies with a game version and source. Credit new data, artwork and dependencies individually before distribution.
 
 Mistria Journal is an unofficial fan project with no affiliation with or endorsement by NPC Studio, DroidDeck, AYN or OpenAI. No project license has been chosen.
+
+## Save reader research
+
+- [NPC Studio vaultc](https://github.com/NPC-Studio/mistria-sdk/blob/main/vaultc.md) for the synthetic save fixture.
+- [Fields of Mistria Progress Tracker](https://mistria.app/) for save field and item key references.
+- [DroidDeck](https://github.com/Droid-Deck/DroidDeck) for launch and companion transport documentation.

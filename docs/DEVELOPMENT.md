@@ -2,7 +2,15 @@
 
 [Home](../README.md) · [Specifications](FEATURES.md) · [Manual tests](../TESTING.md)
 
-The current task is documentation only. Wait for the maintainer’s first v0.1.0 hands-on feedback before changing the companion.
+## Preview design
+
+The helper launches FieldsOfMistria.exe with the original arguments. It checks the newest numbered save under %LOCALAPPDATA%/FieldsOfMistria/saves every five seconds while the game runs. It reads the compressed vault, extracts gamedata and matches museum_progress against crop IDs. The date estimate assumes t2_world_facts.season counts seconds from Spring 1. Verify this assumption on real saves.
+
+Only a slot filename, status, date estimate, donation count and recognized crop IDs go to the token-authenticated DroidDeck listener on 127.0.0.1 port 32746. No player names or raw saves are transmitted. The helper has ordinary game-process access. Its file operations on saves are read-only.
+
+Preserve the package ID, manual storage key, slim header and touch-only calendar. Avoid native dropdowns because they crashed the original Thor session. Keep the game HUD unchanged. The 538 × 405 measured viewport is one test case.
+
+Preview 2 accepts the local port supplied by DroidDeck. It also refreshes a staged MistriaJournal.status.json in the game directory with the snapshot and startup status. This file may remain until the package is disabled. The journal ignores markers older than 15 seconds. A fresh socket message takes priority. This does not provide access to unsaved game state.
 
 ## Research before changing the layout
 

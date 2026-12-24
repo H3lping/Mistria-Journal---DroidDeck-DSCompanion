@@ -1,14 +1,18 @@
 # Feature specifications
 
-[Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development requirements](DEVELOPMENT.md)
+[Overview](../README.md)
 
-## Existing manual prototype
+## Available now
 
-The date controls drive Today, Gifts and Crops. Today shows the next birthday and eight reversible chores for the selected date. Gifts switches between a seasonal list and an alphabetical list. Entries without reliable suggestions may show a birthday alone.
+Today, Friends, calendar, four seasonal museum crop sets, missing-only filtering, acquisition hints, pins and reversible manual donations. Birthday and gift coverage is partial. The calendar uses touch buttons. Chores and the standalone calculator were removed.
 
-Crops uses the selected date as planting day. Add growth days for the first harvest and the regrowth interval for each later harvest through day 28. Once stops after the first harvest. Assume normal growth and daily watering. The user enters intervals manually. Crop-specific presets remain a proposal.
+The preview adds an optional saved-data view. It can estimate a date and match the 20 known crops. Manual marks remain independent. Missing fields fall back to manual values. The current game HUD stays on the upper screen.
 
-## Proposed Museum tab
+## Museum expansion goals
+
+The following goals include existing behaviors to preserve and features still to develop. Only seasonal crop sets are included so far.
+
+
 
 **Player question** — What am I missing this season, and where can I get it?
 
@@ -48,4 +52,4 @@ Present alternatives separately when an item has multiple sources. Distinguish u
 
 ## Other proposals
 
-Expand crop and villager coverage, add an About page with AI attribution and investigate optional automatic date, weather, museum donations, map, NPC positions, inventory, equipment, friendship hearts and quests. Live features depend on verified access to the game or compatible data. Keep all manual functions available independently.
+Expand crop and villager coverage, add an About page with AI attribution and investigate optional live date, weather, museum donations, map, NPC positions, inventory, equipment, friendship hearts and quests. Live features depend on verified access to the game or compatible data. Keep all manual functions available independently.
