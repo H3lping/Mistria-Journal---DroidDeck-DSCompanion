@@ -1,0 +1,29 @@
+name: Publish Mistria Journal v0.5.0-preview.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mistria-050-preview1.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.repository == 'H3lping/Mistria-Journal---DroidDeck-DSCompanion' && github.event.before == 'a5f2bb5bbaa4057538c12be69ba2e5c83f6d2a96'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify the exact Linux package and create the prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag='v0.5.0-preview.1'
+          file='Mistria-Journal-v0.5.0-preview.1-Linux.ddcompanion'
+          rev='a5f2bb5bbaa4057538c12be69ba2e5c83f6d2a96'
+          gh api "repos/$GH_REPO/contents/downloads/$file?ref=$rev" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          echo "29a1059d72e5643d71fb315cb237bacd3f30c42774949aec66ef724689cdf9bc  $file" | sha256sum --check
+          gh api "repos/$GH_REPO/contents/downloads/$tag.md?ref=$rev" -H 'Accept: application/vnd.github.raw+json' > notes.md
+          tags=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$tags"; then exit 1; fi
+          gh release create "$tag" "$file" --target "$rev" --prerelease --title "Mistria Journal v0.5.0 Preview 1 · Linux" --notes-file notes.md
