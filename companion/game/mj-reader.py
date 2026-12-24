@@ -33,26 +33,62 @@ def inventory(node, found, depth=0):
     if node.get('quantity',node.get('count',1))==0:return True
     key=node.get('item_id',node.get('item',node.get('id')))
     if isinstance(key,str) and key in KEYS:found.add(key)
-    ok='item_id' in node
+    ok='item_id' in node or (isinstance(key,str) and key in KEYS)
     for field in ('members','items','slots','inventory','contents','storage','item','data','container'):
         if field in node:ok=inventory(node[field],found,depth+1) or ok
     return ok
 
-def chests(node, found, chest=False, depth=0):
-    if depth>24:return False
+
+# P3 storage scan. Keep only catalog IDs, never raw room data or custom labels.
+def chests(node,found,stats,room=False,explicit=False,depth=0,group=False):
+    if depth>28:return False
+    if isinstance(node,list):
+        ok=False
+        for part in node:
+            if isinstance(part,(dict,list)):
+                ok=chests(part,found,stats,room,explicit,depth+1,group) or ok
+        return ok
+    if not isinstance(node,dict):return False
+    labels=[v.lower() for k,v in node.items() if isinstance(v,str) and k.lower() in
+        ('id','type','kind','object','object_id','item_id','prototype','object_name','obj_id','furniture_id','sprite','key','prototype_id','furniture','object_type','container_type','storage_type','object_key')]
+    def excluded(t):
+        return any(x in t for x in ('shipping','shop','vendor','reward','mailbox','trash','lost_found','donation','fridge','merchant','sell_bin','mill_input','mill_output','fish_trap','feed_bin','loot','treasure'))
+    if any(excluded(t) for t in labels):return False
+    def ischest(t):
+        return bool(re.search(r'(^|[^a-z])chests?([^a-z]|$)',t))
+    explicit=explicit or any(ischest(t) for t in labels)
     seen=False
-    if isinstance(node,dict):
-        chest=chest or any('chest' in v.lower() for k,v in node.items() if k in ('id','item_id','object','object_id','type','prototype','object_name','kind','obj_id','furniture_id','sprite','key') and isinstance(v,str))
-        for key,v in node.items():
-            if not isinstance(v,(dict,list)):continue
-            tag=key.lower()
-            if (chest and tag in ('inventory','storage','contents','items','slots','members','container')) or tag in ('chest_inventory','chest_contents','chest_items'):
-                seen=inventory(v,found) or seen
-            else:seen=chests(v,found,chest or 'chest' in tag,depth+1) or seen
-    elif isinstance(node,list):
-        for v in node:
-            if isinstance(v,(list,dict)):seen=chests(v,found,chest,depth+1) or seen
+    if explicit:stats['tagged']+=1
+    if explicit or group:
+        key=node.get('item_id',node.get('item',node.get('id')))
+        if isinstance(key,str) and key in KEYS and (explicit or 'item_id' in node):
+            if node.get('quantity',node.get('count',1))!=0:found.add(key)
+            seen=True
+        if 'item_id' in node:seen=True
+    for k,v in node.items():
+        if not isinstance(v,(dict,list)):continue
+        tag=k.lower()
+        if excluded(tag):continue
+        if tag=='inventories':stats['groups']+=1
+        if tag=='members':stats['slots']+=1
+        next_explicit=explicit or ischest(tag)
+        next_group=group or (room and tag=='inventories')
+        if (next_explicit or next_group) and tag in ('members','slots','items','inventory','contents') and v==[]:
+            seen=True
+        if tag in ('recipes','history','museum_progress','items_sold','requirements','costs','input','output'):continue
+        seen=chests(v,found,stats,room,next_explicit,depth+1,next_group) or seen
     return seen
+
+# Only return a known numeric landmark. Never infer a location from a room file's presence.
+ROOMS={'beach': 2, 'deep_woods': 5, 'dungeon': 10, 'eastern_road': 3, 'farm': 0, 'haydens_farm': 8, 'narrows': 4, 'summit': 7, 'town': 1, 'western_ruins': 6, 'inn': 17, 'jo_and_hemlocks_room': 17, 'blacksmith_store': 19, 'blacksmith_room_left': 19, 'blacksmith_room_right': 19, 'landens_house_f1': 3, 'landens_house_f2': 3, 'bathhouse_change_room': 21, 'bathhouse_bedroom': 21, 'clinic_f2': 22, 'general_store_home': 18, 'manor_house_entry': 16, 'manor_house_dining_room': 16, 'adelines_bedroom': 16, 'adelines_office': 16, 'eilands_bedroom': 16, 'eilands_office': 16, 'haydens_house': 8, 'haydens_bedroom': 8, 'terithias_house': 2, 'mines_entry': 10, 'museum_entry': 23, 'playerhome': 0, 'player_home': 0, 'farmhouse': 0, 'player_house': 0, 'farm_house': 0, 'mistria': 1, 'museum': 23, 'clinic': 22, 'general_store': 18, 'mines': 10, 'bathhouse': 21, 'blacksmith': 19, 'carpenter': 3, 'sweetwater_farm': 8}
+def saved_room(g):
+    for key in ('current_room','room_id','room','current_location','location','room_name','player_room'):
+        room=g.get(key)
+        if isinstance(room,dict):room=room.get('id',room.get('name'))
+        if isinstance(room,str):
+            room=re.sub(r'^(rm_|room_)','',room.lower().replace(' ','_'))
+            if room in ROOMS:return ROOMS[room]
+    return None
 
 def decode(path):
     with open(path,'rb',opener=lambda p,f:os.open(p,f|os.O_NOFOLLOW)) as stream:
@@ -71,18 +107,25 @@ def decode(path):
     count=number()
     if count>50000:raise ValueError()
     fields={}
+    stats=dict(tagged=0,groups=0,slots=0)
     pockets=set();storage=set();bag_ok=chest_ok=False
+    places={}
     crops=None
     for _ in range(count):
         name=take(number())
         payload=take(number())
-        name=name.lower().split(b'/')[-1].split(b'.')[0]
+        raw=name.lower()
+        room=bool(re.search(rb'(^|[^a-z])(farm|farmhouse|player_?home|player_?house|farm_?house)([^a-z]|$)',raw))
+        name=raw.split(b'/')[-1].split(b'.')[0]
         try:g=json.loads(payload)
         except (ValueError,RecursionError):continue
         if name==b'player' and isinstance(g,dict):
             bag_ok=inventory(g.get('inventory'),pockets) or bag_ok
-        chest_ok=chests(g,storage,b'chest' in name) or chest_ok
+        if name!=b'player' and not any(k in raw for k in (b'shipping',b'shop',b'reward',b'loot')):
+            chest_ok=chests(g,storage,stats,room or name==b'inventories',name in (b'chest',b'chests'),group=name==b'inventories') or chest_ok
         if name not in (b'gamedata',b'player',b'header',b'calendar',b'world') or not isinstance(g,dict):continue
+        if name in (b'player',b'header',b'gamedata'):
+            places[name]=saved_room(g)
         prefix='' if name==b'gamedata' else name.decode()+'.'
         fields.update({prefix+k:v for k,v in clock_fields(g).items()})
         if name==b'gamedata':
@@ -91,7 +134,8 @@ def decode(path):
                 crops=sorted(KEYS.intersection(items))
     if crops is None and not fields:raise ValueError()
     out=result('Save read',path.name,None,crops)
-    out.update(Pockets=sorted(pockets) if bag_ok else None,Chests=sorted(storage) if chest_ok else None,Full=True)
+    out['Area']=next((places[k] for k in (b'player',b'header',b'gamedata') if places.get(k) is not None),None)
+    out.update(Scan=stats,Pockets=sorted(pockets) if bag_ok else None,Chests=sorted(storage) if chest_ok else None,Full=True)
     out['Clock']=dict(list(fields.items())[:24])
     return out
 

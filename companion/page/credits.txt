@@ -6,3 +6,8 @@ Gift preferences and birthdays from the character directory and individual profi
 https://mistriaguide.com/wiki/characters/
 Additional acquisition facts from https://fieldsofmistria.wiki.gg/
 Inventory structure reference https://steamcommunity.com/sharedfiles/filedetails/?id=3305826941
+
+Original illustrated valley and town maps by ChatGPT / Codex for Mistria Journal.
+Geography and partial fair-weather schedule facts from Mistria Codex (CC0 compilation)
+https://github.com/TheGrumpyMouse/mistria-codex/tree/main/data
+Location estimates can differ from actual gameplay. No game art included.

@@ -29,3 +29,7 @@ Mistria Journal is an unofficial fan project with no affiliation with or endorse
 - [NPC Studio vaultc](https://github.com/NPC-Studio/mistria-sdk/blob/main/vaultc.md) for the synthetic save fixture.
 - [Fields of Mistria Progress Tracker](https://mistria.app/) for save field and item key references.
 - [DroidDeck](https://github.com/Droid-Deck/DroidDeck) for launch and companion transport documentation.
+
+## Map preview
+
+ChatGPT (Codex) created the original town and valley illustrations for Mistria Journal. Geography, room mappings and partial schedule facts were adapted from [Mistria Codex](https://github.com/TheGrumpyMouse/mistria-codex). NPC Studio’s in-game map artwork is not included.

@@ -2,14 +2,14 @@
 
 [Overview](README.md)
 
-## Current Linux preview
+## v0.5.0 Preview 1
 
-Verify saved pockets and chest detection on DroidDeck, compare donation IDs across all four wings, and confirm the calendar after a natural day change. Check multiple farms and recovery after sleep. Collect layout feedback on other dual-screen devices.
+The Linux preview includes the interactive valley and town maps, destination pins, partial villager schedules and links to seasonal donations. Test navigation and saved-area detection on DroidDeck. Verify chest coverage, automatic date rollover and multiple farms.
 
-## Next major build
+## Next priorities
 
-Plan a bottom-screen map with familiar in-game geography and touch navigation. Investigate supported local game data and permitted artwork first. Keep the entire HUD on the top screen. The current package has no map or live position tracking.
+- Investigate a reliable read-only source for live player and villager movement. Keep the entire HUD on the top screen.
+- Check the estimated schedules against in-game observations and expand coverage.
+- Test touch controls on more dual-screen devices and at different display scales.
 
-## Later
-
-Consider farm selection and automatic crop tracking if the save data supports them reliably. Keep chores, manual crop calculations and cloud management out of scope. No dates are promised.
+Cloud management stays with DroidDeck. No release dates are promised.

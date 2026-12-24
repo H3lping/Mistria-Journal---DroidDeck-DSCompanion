@@ -17,26 +17,33 @@ header strong{white-space:nowrap}
 #gear.active{color:var(--gold)}
 header{gap:0}header strong{margin-right:auto}
 @media(max-width:380px){header strong{font-size:.85em}header .step button:not(#date){min-width:2.3em}#date{min-width:6.7em}}
-.gifts{display:flex;flex-wrap:wrap;gap:.36em}.gift{background:#332c41;border-radius:.5em;padding:.35em .6em;font-size:.92em}.owned{background:#204639;color:#a4f8cf}.owned small,.mint{color:#9ce8c0}.gift small{display:block;font-size:.85em}
+.gifts{display:flex;flex-wrap:wrap;gap:.36em}.gift{background:#332c41;border-radius:.5em;padding:.35em .6em;font-size:.92em}.mint{color:#9ce8c0}.gift small{display:block;font-size:.85em}
 .filters{display:flex;gap:.32em;margin:.5em 0}.filters button{flex:auto;font-size:.88em;padding:.2em;min-width:0}
 .name{overflow-wrap:anywhere;min-width:0}.item .row{gap:.33em}.item button{padding-inline:.45em}
 .chip{font-size:.83em;font-weight:500}.name small{display:block}.full strong{min-width:0;overflow-wrap:anywhere}
-</style>
-<header><strong>✦ Mistria Journal</strong><span id=warn></span><div class=step><button onclick="shiftDay(-1)">‹</button><button id=date onclick="calendar()" class=gold></button><button onclick="shiftDay(1)">›</button></div><button aria-label="Settings and checks" id=gear onclick="go(tab===3?previous:3)">⚙</button></header>
+.ready{background:#52421d;color:#ffe171;border-color:#ac8c31}.yellow{color:#ffe171}.item button.ready{max-width:9em;line-height:1.15}.item .name{font-size:.96em}.bar div{background:#72db9f}.star{color:#bdb4c9}.row .counter{white-space:nowrap}
+.gifts{align-items:flex-start}.gift{max-width:100%;overflow-wrap:anywhere}
+.gift.owned{color:#101a27;border:1px solid #ffffff88;font-weight:700;line-height:1.25}
+.gift.owned small{color:inherit;margin-top:.14em;font-weight:650}
+.bagGift{background:#70edb4}.boxGift{background:#81ceff}.bothGift{background:#ffda66}
+.gift .reserve{border-top:1px solid #101a2755;padding-top:.22em}
+.mini{margin-top:.35em;align-items:center}.mini .gift{font-size:.86em;padding:.27em .55em}
+</style><link rel=stylesheet href="map.css">
+<header><strong>✦ Mistria Journal</strong><span id=warn></span><div class=step><button onclick="shiftDay(-1)">‹</button><button id=date onclick="calendar()" class=gold></button><button onclick="shiftDay(1)">›</button></div><button aria-label="Settings and checks" id=gear onclick="go(tab===4?previous:4)">⚙</button></header>
 <nav id=tabs></nav><main id=panel></main>
-<script src="/droiddeck/bridge.js"></script><script src="check.js"></script><script src=sync.js></script><script src=data.js></script><script>
-const sets=books.map(b=>b[2]),titles=['Today','Friends','Museum'],key='mistria-journal-2',el=id=>document.getElementById(id),panel=el('panel')
-let state={date:0,autoDate:true,autoMuseum:true,donated:[],pins:[]},tab=0,opened=-1,detail='',all=true,missing=false,sorting=false,cal=false;
+<script src="/droiddeck/bridge.js"></script><script src="check.js"></script><script src=sync.js></script><script src=data.js></script><script src=places.js></script><script src=routes.js></script><script src=map.js></script><script>
+const sets=books.map(b=>b[2]),titles=['Today','Friends','Museum','Map'],key='mistria-journal-2',el=id=>document.getElementById(id),panel=el('panel')
+let state={destination:-1,date:0,autoDate:true,autoMuseum:true,donated:[],pins:[]},tab=0,opened=-1,detail='',all=true,missing=false,sorting=false,cal=false;
 try{let saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('mistria-journal-1'));for(let k in state)if(saved?.[k]!=null)state[k]=saved[k]}catch{}
 const day=()=>state.autoDate&&snap?.Date!=null?snap.Date:((state.date%112)+112)%112,season=()=>Math.floor(day()/28),num=()=>day()%28+1
 function btn(label,action,c=''){return '<button class="'+c+'" onclick="'+action+'">'+label+'</button>'}
-let previous=0,wing='Flora',person=-1,backY=0;function go(i){if(tab!==3)previous=tab;person=-1;tab=i;cal=false;opened=-1;detail='';draw(true)}
+let previous=0,wing='Flora',person=-1,backY=0;function go(i){if(tab!==4)previous=tab;person=-1;tab=i;cal=false;opened=-1;detail='';draw(true)}
 function calendar(){cal=!cal;draw(true)}
 function dateMode(auto){state.autoDate=auto;draw()}
 function manual(i){state.date=i;state.autoDate=false;draw()}
 function shiftDay(n){manual(day()+n);draw(true)}
 function choose(i){state.autoDate=false;state.date=i;cal=false;draw(true)}
-function mark(k,id){if(k==="donated"&&state.autoMuseum&&snap?.Crops){go(3);return}let a=state[k];if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);draw()}
+function mark(k,id){if(k==="donated"&&state.autoMuseum&&snap?.Crops){go(4);return}let a=state[k];if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);draw()}
 function matches(list,n){
  return !!list&&(list.includes(catalog[n]?.[0]||giftIDs[n])||list.includes(n.toLowerCase().replaceAll("'",'').replace(/[^a-z0-9]+/g,'_')))
 }
@@ -49,18 +56,29 @@ function stockInfo(){
  return 'Pockets · '+count(snap?.bag)+'　Chests · '+count(snap?.chest)
 }
 function openFriend(i){backY=panel.scrollTop;person=i;draw(true)}
+function giftTile(x,level,compact=false){
+ const src=stock(x)
+ if(!src)return '<span class="gift">'+x+'</span>'
+ const style=src==='Pocket'?'bagGift':src==='Chest'?'boxGift':'bothGift'
+ const warning=!compact&&catalog[x]&&!donations().includes(x)
+ return '<span class="gift owned '+style+'"><strong>'+x+'</strong><small>'+level+' · ✓ '+src+'</small>'+(warning?'<small class=reserve>☆ Museum needs this</small>':'')+'</span>'
+}
+function giftMatches(l,h){
+ return [...l.filter(stock).map(x=>[x,'♥ Loves']),...h.filter(stock).map(x=>[x,'Likes'])]
+}
 function friend(p){
- const [n,s,d,l,h]=p,a=l.find(stock),b=h.find(stock),x=a||b
- return btn('<div class=row><strong>'+n+'</strong><span class=num>'+s+' '+d+' ›</span></div><div class=chip>'+(x?'<span class=mint>✓ '+stock(x)+' · '+(a?'Loves ':'Likes ')+x+'</span>':'<span class=heart>♥ '+l[0]+'</span> · Likes '+h[0])+'</div>','openFriend('+people.indexOf(p)+')','panel full')
+ const [n,s,d,l,h]=p,got=giftMatches(l,h)
+ const preview=got.length?'<div class="gifts mini">'+got.slice(0,2).map(([x,k])=>giftTile(x,k,true)).join('')+(got.length>2?'<small>+'+(got.length-2)+' more</small>':'')+'</div>':'<div class=chip><span class=heart>♥ '+l[0]+'</span> · Likes '+h[0]+'</div>'
+ return btn('<div class=row><strong>'+n+'</strong><span class=num>'+s+' '+d+' ›</span></div>'+preview,'openFriend('+people.indexOf(p)+')','panel full')
 }
 function profile([n,s,d,l,h]){
- function gifts(list){
-  return '<div class=gifts>'+list.slice().sort((a,b)=>Number(!!stock(b))-Number(!!stock(a))).map(x=>{
-   let tag=stock(x)
-   return '<span class="gift '+(tag?'owned':'')+'">'+x+(tag?'<small>✓ '+tag+'</small>':'')+(tag&&catalog[x]&&!donations().includes(x)?'<small class=gold>☆ Museum needs this</small>':'')+'</span>'
-  }).join('')+'</div>'
+ const got=giftMatches(l,h)
+ const note=!snap?'Waiting for saved inventory':snap.bag==null&&snap.chest==null?'Inventory unverified':snap.chest==null?'Chest scan unverified':snap.bag==null?'Pocket scan unverified':''
+ function other(list,label){
+  const rest=list.filter(x=>!stock(x))
+  return rest.length?'<h2>'+label+' · '+rest.length+'</h2><div class=gifts>'+rest.map(x=>giftTile(x,'')).join('')+'</div>':''
  }
- return '<div class=row style="margin-top:.4em">'+btn('‹ Back','person=-1;draw();panel.scrollTop=backY')+'<strong>'+n+'</strong><b>'+s+' '+d+'</b></div><p class=dim>'+stockInfo()+'</p><h2 class=heart>♥ Loves · '+l.length+'</h2>'+gifts(l)+'<h2>Likes · '+h.length+'</h2>'+gifts(h)
+ return '<div class=row style="margin-top:.4em">'+btn('‹ Back','person=-1;draw();panel.scrollTop=backY')+'<strong>'+n+'</strong><b>'+s+' '+d+'</b></div>'+findButton(n)+'<h2>Gifts you have · '+got.length+'</h2>'+(got.length?'<div class=gifts>'+got.map(([x,k])=>giftTile(x,k)).join('')+'</div>':'<small>No saved matches for '+n+'.</small>')+(note?'<p class=dim>'+note+'</p>':'')+other(l,got.length?'♥ Other loves':'♥ Loves')+other(h,got.length?'Other likes':'Likes')
 }
 const names=Object.keys(catalog)
 function expand(i){opened=opened===i?-1:i;detail='';draw(true)}
@@ -68,20 +86,26 @@ function peek(i){detail=detail===names[i]?'':names[i];draw()}
 function change(k,i){mark(k,names[i])}
 function item(x){
  const done=donations().includes(x),pin=state.pins.includes(x),i=names.indexOf(x),[,ss,hint]=catalog[x],tag=stock(x)
- return '<section class=item><div class=row>'+btn(x+(detail===x?' ▴':' ▾')+(tag?'<small class=mint>✓ '+tag+'</small>':''),'peek('+i+')','name')+btn(pin?'★':'☆',"change('pins',"+i+")",'gold')+btn(done?'✓ Donated':'Missing',"change('donated',"+i+")",done?'done':'')+'</div>'+(detail===x?'<p class=dim><b>'+(ss.length?ss.map(i=>seasons[i]).join(' / '):'Year-round')+'</b> · '+hint+'</p>':'')+'</section>'
+ const label=done?'✓ Donated':tag?'● '+tag:state.autoMuseum&&snap?.Crops?'':'Mark'
+ const status=label?btn(label,"change('donated',"+i+")",done?'done':tag?'ready':''):''
+ return '<section class=item><div class=row>'+btn(x+(detail===x?' ▴':' ▾'),'peek('+i+')','name')+btn(pin?'★':'☆',"change('pins',"+i+")",pin?'gold':'star')+status+'</div>'+(detail===x?'<p class=dim><b>'+(ss.length?ss.map(i=>seasons[i]).join(' / '):'Year-round')+'</b> · ' +hint+'</p>'+itemMap(i):'')+'</section>'
 }
 function meter(i){
  const [w,t,list]=books[i],n=list.filter(x=>donations().includes(x)).length
- return '<div class=row><strong>'+t+'</strong><b>'+n+'/'+list.length+' ›</b></div><div class=bar><div style="width:'+n*100/list.length+'%"></div></div>'
+ const ready=list.filter(x=>stock(x)&&!donations().includes(x)).length
+ return '<div class=row><strong>'+t+'</strong><span class=counter>'+(ready?'<span class=yellow>● '+ready+'　</span>':'')+'<span class=mint>'+n+'/'+list.length+' ›</span></span></div><div class=bar><div style="width:'+n*100/list.length+'%"></div></div>'
 }
 function museum(s){
  const saved=donations(),inWing=books.map((b,i)=>i).filter(i=>books[i][0]===wing)
+ const ready=names.filter(x=>stock(x)&&!saved.includes(x))
+ const note=snap?.chest==null?'<p class=dim>Chest scan unverified. Some items may be missing.</p>':''
+ if(opened===-2)return '<div class=row>'+btn('‹ Museum','expand(-1)')+'<strong>Ready to donate · '+ready.length+'</strong></div>'+note+(ready.map(item).join('')||'<p>No saved matches.</p>')
  if(opened>=0){
   const list=sets[opened].filter(x=>!missing||!saved.includes(x))
-  return '<div class=row style="margin:.5em 0">'+btn('‹ '+wing,'expand('+opened+')')+'<strong>'+books[opened][1]+'</strong></div><small>Tap an item for tips. '+mode()+'</small>'+ (list.map(item).join('')||'<p>Complete</p>')
+  return '<div class=row style="margin:.5em 0">'+btn('‹ '+wing,'expand('+opened+')')+'<strong>'+books[opened][1]+'</strong></div><small>Tap an item for tips. '+mode()+'</small>'+note+(list.map(item).join('')||'<p>Complete</p>')
  }
  const list=inWing.filter(i=>!missing||sets[i].some(x=>!saved.includes(x))).sort((a,b)=>Number(books[b][1].startsWith(seasons[s]))-Number(books[a][1].startsWith(seasons[s])))
- return '<div class=row><h2>Museum · '+saved.length+'/409</h2>'+btn(missing?'Show all':'Missing only','missing=!missing;draw(true)')+'</div><div class=filters>'+['Flora','Fish','Insects','Archaeology'].map(w=>btn(w,"wing='"+w+"';draw(true)",wing===w?'active':'')).join('')+'</div><small>'+mode()+'</small>'+(list.map(i=>btn(meter(i),'expand('+i+')','panel full')).join('')||'<p>Wing complete</p>')
+ return '<div class=row><h2>Museum · '+saved.length+'/409</h2>'+btn(missing?'Show all':'Missing only','missing=!missing;draw(true)')+'</div><div class=filters>'+['Flora','Fish','Insects','Archaeology'].map(w=>btn(w,"wing='"+w+"';draw(true)",wing===w?'active':'')).join('')+'</div><small>'+mode()+'</small>'+btn('● Ready to donate · '+ready.length+'　›','expand(-2)','ready full panel')+note+(list.map(i=>btn(meter(i),'expand('+i+')','panel full')).join('')||'<p>Wing complete</p>')
 }
 function mode(){return state.autoMuseum?(snap?.Crops?'Saved donations · read only':'Waiting for save · manual list'):'Manual donations'}
 function today(m,s,gap){
@@ -103,12 +127,13 @@ function draw(reset=false){
 let y=reset?0:panel.scrollTop,s=season(),d=num(),m=seasons[s],html='',gap=p=>(seasons.indexOf(p[1])*28+p[2]-1-day()+112)%112
 try{localStorage.setItem(key,JSON.stringify(state))}catch{el('warn').textContent='Session only'}
 el('date').textContent=(state.autoDate&&snap?.Date!=null?'↻ ':'')+m+' '+d+' ▾';el('tabs').innerHTML=titles.map((t,i)=>btn(t,'go('+i+')',tab===i&&!cal?'active':'')).join('')
-el('gear').className=tab===3?'active':'';if(cal)html='<div class=row>'+dateControls()+btn('Close','calendar()')+'</div><div class="pad season">'+seasons.map((x,i)=>btn(x,'manual('+i+'*28+num()-1)',s===i?'active':'')).join('')+'</div><div class=pad>'+Array.from({length:28},(_,i)=>btn(i+1,'choose('+(s*28+i)+')',i+1===d?'active':'')).join('')+'</div>'
-else if(tab===3)html=syncInfo()+report()+'<p class=dim>Helping · Code by ChatGPT / Codex<br>Data · Mistria Codex, Mistria Guide and Fields of Mistria Wiki</p>'
+el('gear').className=tab===4?'active':'';if(cal)html='<div class=row>'+dateControls()+btn('Close','calendar()')+'</div><div class="pad season">'+seasons.map((x,i)=>btn(x,'manual('+i+'*28+num()-1)',s===i?'active':'')).join('')+'</div><div class=pad>'+Array.from({length:28},(_,i)=>btn(i+1,'choose('+(s*28+i)+')',i+1===d?'active':'')).join('')+'</div>'
+else if(tab===3)html=mapPage()
+else if(tab===4)html=syncInfo()+report()+'<p class=dim>Helping · Code by ChatGPT / Codex<br>Data · Mistria Codex, Mistria Guide and Fields of Mistria Wiki</p>'
 else if(person>=0)html=profile(people[person])
 else if(tab===0)html=today(m,s,gap)
 else if(tab===1)html='<div class=row><h2>Friends · '+(all?people.length:m)+'</h2>'+btn(all?m+' birthdays':'All A–Z','all=!all;draw(true)')+'</div><small>'+stockInfo()+'</small><div class=grid style="margin-top:.5em">'+(all?people:people.filter(p=>p[1]===m).sort((a,b)=>a[2]-b[2])).map(friend).join('')+'</div>'
 else html=museum(s)
-panel.innerHTML=html;panel.scrollTop=y}
+panel.innerHTML=html;panel.scrollTop=y;mountMap()}
 draw();bindReader()
 </script></html>

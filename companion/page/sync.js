@@ -23,11 +23,11 @@ async function inspectLaunch(){
  const dd=window.droiddeck
  if(!dd?.readGameFile)return
  const checks=[]
- for(const [file,tag] of [['mj-start.sh','game_pid=$$'],['mj-reader.py','Give the game a head start']]){
+ for(const [file,tag] of [['mj-start.sh','game_pid=$$'],['mj-reader.py','def saved_room(g)']]){
   let result='unreadable'
   try{
    const bytes=await Promise.race([dd.readGameFile(file),new Promise((_,reject)=>setTimeout(reject,2500))])
-   result=new TextDecoder().decode(bytes).includes(tag)?'P2':'check version'
+   result=new TextDecoder().decode(bytes).includes(tag)?'OK':'check version'
   }catch{}
   checks.push(file+' · '+result)
  }
@@ -39,7 +39,7 @@ function syncInfo(){
  const date=d==null?'Unavailable':seasons[Math.floor(d/28)]+' '+(d%28+1)
  const total=snap?.Crops?snap.Crops.length+'/409':'Unknown'
  const info=state.autoDate?(d==null?'Waiting for date · using manual date':'Following newest saved date'):'Manual date selected'
- return launchNote()+'<section><div class=row><b>'+bridge+'</b><small style="overflow-wrap:anywhere">'+label+'</small></div><div class=row>Saved date · '+date+'<span>Museum · '+total+'</span></div><div class="row wrap">'+dateControls()+btn('Museum · '+(state.autoMuseum?'Auto':'Manual'),'toggleSync()',state.autoMuseum?'active':'')+'</div><small>'+info+'</small><div class=row><small>'+runtime+'</small><small>'+marker+'</small></div><small>Linux · '+transport+' · Saves '+(snap?.matched??0)+'/'+(snap?.seen??0)+' matched</small></section>'+ (snap?.Status==='Save read'?'<section><b>Saved supplies · experimental</b><p>'+stockInfo()+'</p><p><b>Pockets</b> ' +sampleStock(snap.bag)+'</p><p><b>Chests</b> '+sampleStock(snap.chest)+'</p><small>Up to eight examples per source. Only recognized gifts and museum items are counted. Chest coverage may be partial.</small></section><section><b>Date fields</b>'+(snap.clock.map(([k,v])=>'<div class=row><small>'+k+'</small><strong>'+v+'</strong></div>').join('')||'<p>No known clock fields</p>')+'</section>':'')
+ return launchNote()+'<section><div class=row><b>'+bridge+'</b><small style="overflow-wrap:anywhere">'+label+'</small></div><div class=row>Saved date · '+date+'<span>Museum · '+total+'</span></div><div class="row wrap">'+dateControls()+btn('Museum · '+(state.autoMuseum?'Auto':'Manual'),'toggleSync()',state.autoMuseum?'active':'')+'</div><small>'+info+'</small><div class=row><small>'+runtime+'</small><small>'+marker+'</small></div><small>Linux · '+transport+' · Saves '+(snap?.matched??0)+'/'+(snap?.seen??0)+' matched</small></section>'+ (snap?.Status==='Save read'?'<section><b>Saved supplies · experimental</b><p>'+stockInfo()+'</p><p><b>Pockets</b> ' +sampleStock(snap.bag)+'</p><p><b>Chests</b> '+sampleStock(snap.chest)+'</p><small>Up to eight examples per source. Only recognized gifts and museum items are counted. Chest coverage may be partial.</small><p class=dim>Chest tags · '+snap.scan[0]+'　Inventory groups · '+snap.scan[1]+'　Slot lists · '+snap.scan[2]+'</p><small>Counts cover scanned records, not individual chests.</small></section><section><b>Saved area · '+(placeName(snap.area)||'Unknown')+'</b><p></p><b>Date fields</b>'+(snap.clock.map(([k,v])=>'<div class=row><small>'+k+'</small><strong>'+v+'</strong></div>').join('')||'<p>No known clock fields</p>')+'</section>':'')
 }
 function toggleSync(){state.autoMuseum=!state.autoMuseum;draw()}
 function donations(){return state.autoMuseum&&snap?.Crops?snap.Crops:state.donated}
@@ -57,7 +57,8 @@ function receive(line){
  const stock=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'&&/^[a-z0-9_]{1,90}$/.test(v)):null
  const bag=stock(obj.Pockets),chest=stock(obj.Chests)
  const clock=Object.entries(obj.Clock||{}).filter(([k,v])=>/^[a-z_.0-9]{1,70}$/.test(k)&&Number.isFinite(v)).slice(0,24)
- const next={bag,chest,clock,seen:Number(obj.Seen)||0,matched:Number(obj.Matched)||0,Date:date,Crops:crops,Slot:obj.Slot,Status:obj.Status}
+ const scan=['tagged','groups','slots'].map(k=>Number.isSafeInteger(obj.Scan?.[k])?obj.Scan[k]:'—')
+ const next={area:Number.isInteger(obj.Area)&&placeName(obj.Area)?obj.Area:null,scan,bag,chest,clock,seen:Number(obj.Seen)||0,matched:Number(obj.Matched)||0,Date:date,Crops:crops,Slot:obj.Slot,Status:obj.Status}
  clearTimeout(expiry);expiry=setTimeout(()=>{bridge='Helper idle';snap=null;draw()},18000)
  if(JSON.stringify(next)===JSON.stringify(snap))return
  snap=next;bridge=obj.Status
@@ -66,7 +67,7 @@ function receive(line){
 }
 
 let marker='Checking marker',runtime='Runtime unchecked',link='Unknown',transport='No data',lastSocket=0,busy=false
-function refresh(){if(tab===3&&!cal)draw()}
+function refresh(){if(tab===4&&!cal)draw()}
 async function probeRuntime(){
  const read=window.droiddeck?.readGameFile
  if(!read)return

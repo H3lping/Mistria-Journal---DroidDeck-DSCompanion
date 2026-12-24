@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.0-preview.1 · Linux
+
+Added illustrated valley and town maps, pan and zoom, a persistent destination flag, partial villager schedule estimates and area links from museum items. Experimental saved-area detection uses recognized room names. [Preview notes](downloads/v0.5.0-preview.1.md)
+
+## v0.4.0-preview.4 · Linux
+
+Added color-coded pocket, chest and combined gift matches at the top of each profile.
+
+## v0.4.0-preview.3 · Linux
+
+Expanded chest detection and added yellow ownership indicators and a Ready to donate list across all museum wings.
+
 ## v0.4.0-preview.2 · Linux
 
 Move reader startup into the background and delay vault scanning by three seconds. Add helper version checks in Settings and manual-mode guidance. Use the [guarded Steam command](README.md#install-and-set-steam-launch-options) even if upgrading. The companion cannot change Steam options itself.

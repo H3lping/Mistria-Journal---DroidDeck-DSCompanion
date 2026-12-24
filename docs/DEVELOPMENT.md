@@ -7,11 +7,11 @@
 From the repository root, run the following with Python 3 on Linux.
 
 ```sh
-(cd companion && python3 -m zipfile -c ../Mistria-Journal-v0.4.0-preview.2-Linux.ddcompanion companion.json game page)
-python3 -m zipfile -t Mistria-Journal-v0.4.0-preview.2-Linux.ddcompanion
+(cd companion && python3 -m zipfile -c ../Mistria-Journal-v0.5.0-preview.1-Linux.ddcompanion companion.json game page)
+python3 -m zipfile -t Mistria-Journal-v0.5.0-preview.1-Linux.ddcompanion
 ```
 
-Keep the manifest at the archive root. Package only the nine tracked files from a clean companion directory. Exclude runtime data and caches. Keep the initial marker at its Installed value. See [Steam setup](../README.md#install-and-set-steam-launch-options).
+Keep the manifest at the archive root. Package only the 15 tracked files from a clean companion directory. Exclude runtime data and caches. Keep the initial marker at its Installed value. See [Steam setup](../README.md#install-and-set-steam-launch-options).
 
 ## Linux reader
 
@@ -50,3 +50,7 @@ Investigate live information separately using [NPC Studio’s SDK](https://githu
 ## Release review
 
 Record changes in the changelog, review AI and third-party attribution, confirm asset permissions, and link actual test reports. Publish only verified compatibility claims. Keep a future installable package separate from documentation and source files. The maintainer decides when to publish and how to handle licensing.
+
+## Map implementation
+
+The illustrated backgrounds use a 960 × 512 coordinate space. Keep touch anchors in `places.js` aligned with both PNGs. The reader returns an allowlisted area ID when available. Schedule data in `routes.js` is independent of the player marker. Avoid presenting estimates as measured movement.

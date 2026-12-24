@@ -2,10 +2,20 @@
 
 [Installation and Steam launch options](README.md#install-and-set-steam-launch-options)
 
+## Map preview checklist
+
+1. Keep the guarded Steam command. Confirm **Journal 0.5 P1** and compare **Saved area** with the last save. Unknown is a valid outcome.
+2. Check both maps at the reported viewport. Zoom, pan, fit and tap edge labels. Pin a place and reopen the journal.
+3. Try March’s profile and adjust the map hour. Estimates can differ from actual schedules. Test a profile with no estimate.
+4. Open a seasonal museum item such as Fennel and tap its map link. Compare regional missing items and the museum’s Ready to donate list with saved progress.
+
 ## What has been tested
 
+- **0.5.0-preview.1** — Local synthetic tests covered map links, all 82 sets, 34 profiles, schedule lookups across 112 days, example room IDs and six launch scenarios using a stand-in command. No device map test yet.
+- **0.4.0-preview.2 on Thor** — The reader showed Spring 15, 54/409 donations, 9/9 matching saves and two pocket matches. Chests were unverified. Helping later reported that the color-coded gift build worked.
+
 - **Startup recovery on Thor** — Helping reported that the guarded Steam command restored game startup. The original failure remains unconfirmed. A successful game launch alone does not prove the save reader started.
-- **0.4.0-preview.2 on Linux** — A stand-in game preserved arguments and exit status with the package off, reader missing, status file missing, Python absent, reader failing and reader running. A simulated bridge verified both P2 labels and saved date display. Hardware verification pending.
+- **0.4.0-preview.2 on Linux** — A stand-in game preserved arguments and exit status with the package off, reader missing, status file missing, Python absent, reader failing and reader running. A simulated bridge verified both P2 labels and saved date display.
 
 - **Earlier builds on AYN Thor Max** — Helping tested in DroidDeck Preview, including build 0.8.0085. The journal reported 538 × 405 CSS pixels. Tabs worked and preferences survived a restart. Native dropdowns crashed an early build and were removed.
 - **Linux reader on Thor** — Preview 4 reported 9/9 matching saves. Helping confirmed the museum crop progress. The old estimate showed Spring 1 while the HUD showed Spring 15. Preview 5 exposed 1,209,600 elapsed seconds in both calendar fields. Preview 6 changed the date calculation. Day rollover remains unconfirmed on hardware.
