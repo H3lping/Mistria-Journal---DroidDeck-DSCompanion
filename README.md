@@ -2,7 +2,9 @@
 
 **v0.4.0 Preview 1 · Native Linux build of Fields of Mistria · Steam app 2142790**
 
-[Download from Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases) · [Testing and troubleshooting](TESTING.md) · [Changelog](CHANGELOG.md)
+> **Launch issue under investigation** — A player reported that Fields of Mistria stopped launching while testing this preview. The cause is unconfirmed. To recover, remove the journal command from Steam Launch Options, restore any earlier options and disable the companion. Try a normal launch before testing again. A missing or inaccessible `mj-start.sh` can prevent Steam from starting the game.
+
+[Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases) · [Testing and troubleshooting](TESTING.md) · [Changelog](CHANGELOG.md)
 
 Mistria Journal puts birthdays, gift ideas and missing museum donations on the lower touchscreen. The entire game HUD stays on the top screen.
 
@@ -12,7 +14,7 @@ Mistria Journal puts birthdays, gift ideas and missing museum donations on the l
 
 1. Fully exit Fields of Mistria. Download **`Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion`** from the release assets. Leave it packaged. GitHub’s automatic source archives are for development.
 2. Place the file in `Download/DroidDeck/Companions/`. In DroidDeck Preview, open **Companion → Packages → All companions**, import the file and enable it for Fields of Mistria. Allow game file reads.
-3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. For this preview, use the following line exactly once.
+3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. For testers only, first confirm that the game folder contains `mj-start.sh` beside the game. If it is missing, leave the journal command out. Otherwise use this line exactly once.
 
 ```sh
 sh ./mj-start.sh %command%
