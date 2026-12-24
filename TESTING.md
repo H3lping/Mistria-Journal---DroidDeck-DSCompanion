@@ -1,46 +1,25 @@
-# Testing Mistria Journal
+# Testing the Linux preview in DroidDeck
 
-[Overview](README.md)
+[Installation and Steam launch options](README.md#install-and-set-steam-launch-options)
 
-## Evidence so far
+## What has been tested
 
-Helping reported working tabs, crashes when opening native dropdowns in the original build, and settings surviving a restart in a subsequent build. The original dropdowns were removed. The 0.2.2 Thor photo showed a 538 × 405 CSS viewport, app 2142790, file permission enabled and four readable files. The reported DroidDeck Preview build was 0.8.0085 (7073a22). The exact installed game version is unknown.
+- **Earlier builds on AYN Thor Max** — Helping tested in DroidDeck Preview, including build 0.8.0085. The journal reported 538 × 405 CSS pixels. Tabs worked and preferences survived a restart. Native dropdowns crashed an early build and were removed.
+- **Linux reader on Thor** — Preview 4 reported 9/9 matching saves. Helping confirmed the museum crop progress. The old estimate showed Spring 1 while the HUD showed Spring 15. Preview 5 exposed 1,209,600 elapsed seconds in both calendar fields. Preview 6 changed the date calculation. Day rollover remains unconfirmed on hardware.
+- **0.4.0-preview.1 in Chromium** — Synthetic save data exercised pocket and chest recognition, donation matching, seasonal filtering and settings persistence. All 34 profiles and 82 sets rendered at 320 × 240, 538 × 405, 640 × 360, 960 × 720 and 1080 × 810. These are simulated viewport tests. The installed game version on Thor is unknown.
 
-| File | Bytes shown |
-| --- | --- |
-| Maybe.toml | 1182 |
-| asset_packs.toml | 76 |
-| audio/Master.meta.toml | 105 |
-| audio/Streamed.meta.toml | 128 |
+## Check without advancing the day
 
-The 0.3 preview reader ran against synthetic data packed by NPC Studio’s vaultc. Local tests checked truncation, choosing the newest numbered slot, excluding backups, and mapping a sample date and two crops. Chromium tests used simulated messages at 320 × 240, 538 × 405, 640 × 360, 960 × 720 and 1080 × 810. These tests do not verify Windows startup, DroidDeck transport or a real farm.
-
-## Thor follow-up
-
-Helping’s Preview 1 screenshots show 538 × 405, Steam app 2142790 and 4/4 configuration reads. The panel showed Waiting for helper, no slot and unknown date and sets. The visible Spring 15 was the manual date. No automatic update has been verified.
-
-## Preview 2 handheld run
-
-- [ ] Keep the previous package. Confirm the game boots with the companion off.
-- [ ] Enable the preview while the game is closed. Start it once. If launch fails, disable the package before retrying.
-- [ ] Open Check. Report the helper status separately from the 4-file check. Run check checks the installation and looks for Windows and Linux runtime files. Runtime clues alone cannot prove which binary launched.
-- [ ] Save normally in the farm you want to test. Wait 10–15 seconds. Record the slot, journal date estimate and crop count. Compare against the actual game.
-- [ ] If the correct file is selected, tap Follow newest save. Check a known donated item and a known missing one. Save after the next donation or sleep and check for changes.
-- [ ] Switch back to manual and confirm your own marks remain. Check pins, sleep/resume, touch scrolling, controller focus and upper-screen HUD.
+1. Follow the Linux setup and open ⚙. Compare the slot and date with the last save. Run check tests four install files. A 4/4 result alone says nothing about saves.
+2. Compare a gift in your saved backpack and a different gift in a chest against the examples in ⚙ and the matching friend profiles. Check that items in a shipping bin do not appear as gifts. Record unverified sources.
+3. In Museum, compare donations from each wing. Open a set, tap a name and try Missing only. Verify the four-item Legendary fish set.
+4. Star one missing seasonal item and one year-round item. Today should prioritize only the current seasonal target. Browse another season manually and return to Auto date. Check both tracking switches independently after restarting.
+5. When you next save naturally, wait around 10–15 seconds and compare the date, inventory and donations again. Check the selected file if you have multiple farms.
 
 ## Troubleshooting
 
-| Message | What it means |
-| --- | --- |
-| Installed · no start | The package marker exists but the helper has not updated it. Fully exit the game and launch with the companion already enabled. |
-| Marker unreadable | Check file permission and whether the update installed. |
-| No link settings / File only | The helper can still send updates through the local status file. |
-| No save folder | The helper started but could not find the expected Windows save directory. |
-| Old marker | The last heartbeat is stale. Check that the helper is still running. |
-| Waiting for helper | No valid message received. Check build, full relaunch and Windows/Proton use. |
-| No game-N.sav found | The helper connected but found no matching file in its save directory. |
-| Unknown save format | The reader could not recognize the expected data. Keep manual mode. |
-| Save read | At least one field parsed. Check both values before relying on them. |
-| Helper idle | Recently connected but no update for 18 seconds. Manual mode resumes. |
+- **Game fails to start** — Restore your previous Steam launch options, disable the companion and test a normal launch. Before retrying, check the native Linux build and re-enable the package so the script is installed.
+- **Waiting for Linux reader** — Check the launch line, game file access and Python 3. Fully exit and relaunch after changing the command.
+- **Unverified or partial results** — Compare against the latest save. Use manual controls if needed. The chest scan recognizes only some storage formats.
 
-Record device, game and DroidDeck versions, screenshot, test step, expected and actual result. Mark untested steps explicitly. Use [the device report](.github/ISSUE_TEMPLATE/device_report.md).
+Report the device, DroidDeck version, companion version, game build if known, viewport, steps, expected result and actual result. Crop out slot identifiers and personal information. Do not upload saves or status files.

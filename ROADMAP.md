@@ -2,9 +2,14 @@
 
 [Overview](README.md)
 
-1. Validate Windows/Proton startup and connection on the Thor. Verify the date offset, crop IDs, slot selection and recovery after suspend. Keep manual mode independent.
-2. Expand seasonal guides across Flora, Fish, Insects and Archaeology. Include weather, locations, fishing shadows, time windows, tools and mine floors when verified.
-3. Investigate permitted local sprites, richer gifts and weather. Measure memory use before loading large asset packs.
-4. Research truly live updates, NPC locations, inventory and planted crops only with a verified game integration. Leave the manual crop calculator and chore list removed. Keep all HUD elements in the game.
+## Current Linux preview
 
-No milestone dates are promised. Test additional devices before claiming compatibility.
+Verify saved pockets and chest detection on DroidDeck, compare donation IDs across all four wings, and confirm the calendar after a natural day change. Check multiple farms and recovery after sleep. Collect layout feedback on other dual-screen devices.
+
+## Next major build
+
+Plan a bottom-screen map with familiar in-game geography and touch navigation. Investigate supported local game data and permitted artwork first. Keep the entire HUD on the top screen. The current package has no map or live position tracking.
+
+## Later
+
+Consider farm selection and automatic crop tracking if the save data supports them reliably. Keep chores, manual crop calculations and cloud management out of scope. No dates are promised.

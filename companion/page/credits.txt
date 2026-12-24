@@ -1,0 +1,8 @@
+Mistria Journal · Helping (direction and hardware testing) · ChatGPT / Codex (code)
+Unofficial companion for Fields of Mistria by NPC Studio.
+Museum facts, availability and item IDs adapted from Mistria Codex (CC0 compilation)
+https://github.com/TheGrumpyMouse/mistria-codex/blob/main/DATA-LICENSE.md
+Gift preferences and birthdays from the character directory and individual profiles
+https://mistriaguide.com/wiki/characters/
+Additional acquisition facts from https://fieldsofmistria.wiki.gg/
+Inventory structure reference https://steamcommunity.com/sharedfiles/filedetails/?id=3305826941

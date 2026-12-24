@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "mistria-journal",
+  "name": "Mistria Journal",
+  "version": "0.4.0-preview.1",
+  "author": "Codex",
+  "games": [
+    {
+      "steam": 2142790
+    }
+  ],
+  "page": "page/index.html",
+  "permissions": [
+    "game-files:read"
+  ],
+  "install": {
+    "files": [
+      {
+        "from": "game/MistriaJournal.status.json",
+        "to": "MistriaJournal.status.json"
+      },
+      {
+        "from": "game/mj-reader.py",
+        "to": "mj-reader.py"
+      },
+      {
+        "from": "game/mj-start.sh",
+        "to": "mj-start.sh"
+      }
+    ]
+  }
+}

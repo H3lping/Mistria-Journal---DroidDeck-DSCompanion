@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.4.0-preview.1 · Linux
+
+- Added tappable profiles for 34 characters with loved and liked gifts.
+- Added experimental Pocket and Chest highlights with a reminder for undonated museum gifts.
+- Expanded Museum to 409 entries across 82 sets. Added wing filters and item acquisition tips.
+- Today lists outstanding seasonal donations and hides year-round items.
+- Moved Check and sync settings to ⚙. The top-screen HUD stays in place.
+
+Install the Linux companion and use `sh ./mj-start.sh %command%` in [Steam launch options](README.md#install-and-set-steam-launch-options). Hardware verification of this preview is pending.
+
+## 0.3.0 previews 3–6 · Linux
+
+Introduced a Linux reader and local status file, expanded save discovery to include two-number filenames, and added date diagnostics. Preview 6 uses elapsed calendar seconds and separate automatic date and donation controls.
+
 ## 0.3.0 preview 2
 
 Added launcher status, Steam runtime file checks, socket status and an alternate local path for save updates. Kept game saves read-only and the original HUD in place. Pending device testing.

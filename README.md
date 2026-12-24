@@ -1,41 +1,44 @@
-# Mistria Journal
+# Mistria Journal for DroidDeck · Linux
 
-An unofficial second-screen guide for **Fields of Mistria** on DroidDeck. Browse gifts and track museum donations while the game’s HUD and hotbar stay on the upper screen.
+**v0.4.0 Preview 1 · Native Linux build of Fields of Mistria · Steam app 2142790**
 
-**Helping** created the project, directs features and handles device testing and releases. **OpenAI’s ChatGPT (Codex) generated the companion code, experimental save reader and documentation.** See [Credits](CREDITS.md).
+[Download from Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases) · [Testing and troubleshooting](TESTING.md) · [Changelog](CHANGELOG.md)
 
-## Which build should I use?
+Mistria Journal puts birthdays, gift ideas and missing museum donations on the lower touchscreen. The entire game HUD stays on the top screen.
 
-| Build | Purpose | Evidence |
-| --- | --- | --- |
-| 0.2.2 | Manual journal and game-directory check | AYN Thor Max reported 4/4 small files readable. No save reader. |
-| 0.3.0 preview 1 | Experimental Windows/Proton launch helper and save-based updates | Thor opened the journal and read 4/4 setup files. The helper remained at Waiting for helper. |
-| 0.3.0 preview 2 | Startup diagnostics and a local fallback for save updates | Experimental. Handheld verification pending. |
+**Tested in DroidDeck Preview on an AYN Thor Max.** Earlier Linux previews successfully read local saves and matched the player's museum crop donations. This version passed simulated tests. The expanded museum, automatic date rollover and inventory highlights still need confirmation on hardware. This package targets native Linux. Windows and Proton are outside its scope.
 
-**Current test** — Use Preview 2 with the Windows build under Proton. Fully exit the game before installing. Launch again, open Check, tap Run check and capture the top status card after 15 seconds. A 4/4 result covers game configuration files only.
+## Install and set Steam launch options
 
-This repository update contains documentation. The installable file has the extension `.ddcompanion`. The documentation ZIP cannot be installed in DroidDeck.
+1. Fully exit Fields of Mistria. Download **`Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion`** from the release assets. Leave it packaged. GitHub’s automatic source archives are for development.
+2. Place the file in `Download/DroidDeck/Companions/`. In DroidDeck Preview, open **Companion → Packages → All companions**, import the file and enable it for Fields of Mistria. Allow game file reads.
+3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. For this preview, use the following line exactly once.
 
-## Try the journal
+```sh
+sh ./mj-start.sh %command%
+```
 
-1. Close the game. Place the companion file in `Download/DroidDeck/Companions/`.
-2. Open **Companion → Packages → All companions** in DroidDeck Preview. Import the package and enable it for Fields of Mistria.
-3. Start the game. Use **Today** for birthdays, seasonal targets and pins. **Friends** lists birthdays and selected gifts. **Museum** tracks 20 crops across four seasons. Tap an item for tips, star it to pin it or tap its status to record a donation locally.
-4. Tap the date to open the touch calendar. Manual entries remain local. The journal does not manage Steam Cloud.
+4. Launch from Steam through DroidDeck. Open the companion and tap **⚙**. Look for **Linux reader**, **Save read** and the expected saved date. The Linux environment needs Python 3 for save tracking.
 
-## Before trying the preview
+**Upgrading from the Linux preview?** Keep the same command. It runs the installed script, which starts the local reader and passes Steam’s original command to the game. If you disable or remove the package, restore your previous launch options **before starting the game again**. If the box was previously empty, clear it.
 
-This build installs a Windows x64 executable called `MistriaJournal.exe` beside the game. DroidDeck launches the helper, which starts the original game and watches local save files. Preview 2 also updates a small status file in the game folder with the slot number, estimated date, counts and recognized donated crop IDs. It does not replace the original executable on disk. Use the Windows game build under Proton. Native Linux support is unverified.
+## Using the journal
 
-Open **Check** after saving normally. Compare the estimated date, slot and crop count with your game. **Follow newest save** shows a temporary view of saved progress and refreshes after a save changes. The newest file can belong to a different farm. Unsaved changes are invisible. Choose **Return to manual** to restore your manual journal. Following is opt-in each session.
+| View | What to try |
+| --- | --- |
+| Today | Tap the next birthday for gift ideas. See missing donations available this season. Year-round entries stay in Museum, even when starred. |
+| Friends | Tap any of 34 profiles to see 10 loved and 20 liked gifts. Green labels show recognized items in saved pockets or chests. Watch for the museum reminder before giving one away. |
+| Museum | Browse 409 entries in 82 sets across Flora, Fish, Insects and Archaeology. Filter missing items, open a set and tap a name for acquisition tips. |
+| ⚙ | Check the selected save, inspect inventory matches and switch date and museum tracking independently. Tap the header date to return to Auto after browsing manually. |
 
-If the game fails to launch, switch the companion **Off** in game settings, restart normally and reimport 0.2.2 if desired. Keep the old package available. No save edits or save uploads are required.
+**Save tracking is experimental.** The reader follows the most recently modified matching save across all farms. Unsaved pickups, donations and date changes won't appear. An unverified chest or missing highlight cannot prove you lack an item. Manual tracking remains available.
 
-## More information
+The reader writes a small local status file in the game folder. It leaves saves untouched and does not handle cloud sync. Please omit saves, status files and identifying details from public reports.
 
-- [Testing and troubleshooting](TESTING.md)
-- [Features and limitations](docs/FEATURES.md)
-- [Development and data handling](docs/DEVELOPMENT.md)
-- [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
+## Project
 
-Use Issues for device reports, bugs, data corrections or feature ideas. Please omit personal details and save files. No license has been selected.
+**Helping** created and maintains the project, directs features, tests on hardware and handles releases. **OpenAI’s ChatGPT (Codex) generated the companion code, Linux reader and documentation.**
+
+[Source](companion/) · [Development](docs/DEVELOPMENT.md) · [Features](docs/FEATURES.md) · [Roadmap](ROADMAP.md) · [Credits and data sources](CREDITS.md)
+
+Unofficial fan project. No project license has been selected.

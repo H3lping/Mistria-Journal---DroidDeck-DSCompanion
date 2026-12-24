@@ -2,11 +2,16 @@
 
 [Project overview](README.md)
 
-**OpenAI’s ChatGPT (Codex) generated the original v0.1.0 companion code and drafted these starter documents.** The prototype manifest uses the author name Codex.
+**OpenAI’s ChatGPT (Codex) generated the companion code, Linux reader and documentation.** The manifest credits Codex.
 
 **Helping** created and maintains Mistria Journal, sets feature priorities, coordinates hardware testing and decides what to release.
 
-Keep the disclosure visible in the README and future About screen. Credit future human contributors individually and describe AI assistance accurately as the code evolves.
+## Linux preview data
+
+- [Mistria Codex](https://github.com/TheGrumpyMouse/mistria-codex/blob/main/DATA-LICENSE.md) for museum membership, availability and item identifiers. Its compilation is offered under CC0. This does not grant rights to game assets.
+- [Mistria Guide](https://mistriaguide.com/wiki/characters/) for character profiles, birthdays and gift preferences.
+- [Fields of Mistria Wiki](https://fieldsofmistria.wiki.gg/) for acquisition details.
+- [Steam community inventory reference](https://steamcommunity.com/sharedfiles/filedetails/?id=3305826941) for save structure. The journal reads saves without editing them.
 
 ## References used for the prototype
 

@@ -2,15 +2,26 @@
 
 [Home](../README.md) · [Specifications](FEATURES.md) · [Manual tests](../TESTING.md)
 
-## Preview design
+## Build the Linux companion
 
-The helper launches FieldsOfMistria.exe with the original arguments. It checks the newest numbered save under %LOCALAPPDATA%/FieldsOfMistria/saves every five seconds while the game runs. It reads the compressed vault, extracts gamedata and matches museum_progress against crop IDs. The date estimate assumes t2_world_facts.season counts seconds from Spring 1. Verify this assumption on real saves.
+From the repository root, run the following with Python 3 on Linux.
 
-Only a slot filename, status, date estimate, donation count and recognized crop IDs go to the token-authenticated DroidDeck listener on 127.0.0.1 port 32746. No player names or raw saves are transmitted. The helper has ordinary game-process access. Its file operations on saves are read-only.
+```sh
+(cd companion && python3 -m zipfile -c ../Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion companion.json game page)
+python3 -m zipfile -t Mistria-Journal-v0.4.0-preview.1-Linux.ddcompanion
+```
 
-Preserve the package ID, manual storage key, slim header and touch-only calendar. Avoid native dropdowns because they crashed the original Thor session. Keep the game HUD unchanged. The 538 × 405 measured viewport is one test case.
+Keep the manifest at the archive root. Package only the nine tracked files from a clean companion directory. Exclude runtime data and caches. Keep the initial marker at its Installed value. See [Steam setup](../README.md#install-and-set-steam-launch-options).
 
-Preview 2 accepts the local port supplied by DroidDeck. It also refreshes a staged MistriaJournal.status.json in the game directory with the snapshot and startup status. This file may remain until the package is disabled. The journal ignores markers older than 15 seconds. A fresh socket message takes priority. This does not provide access to unsaved game state.
+## Linux reader
+
+Steam runs `sh ./mj-start.sh %command%`. The script starts the Python 3 reader in the background and executes the original command. Every five seconds the helper checks `FieldsOfMistria/saves` under `~/.local/share` and, when set, `$XDG_DATA_HOME`. It selects the newest matching regular file by modification time across farms and decodes the compressed vault when the selected file changes.
+
+The helper reads saves without modifying them. It writes a local `MistriaJournal.status.json` in the game directory with timestamps, status, slot filename, counts, numeric clock fields and recognized item IDs. The journal reads it via DroidDeck’s game file bridge. The snapshot can persist after exit. No network listener is required.
+
+The page divides elapsed seconds from `date` or `header.calendar_time` by 86,400, rounds down and wraps every 112 days. Day zero is Spring 1. Conflicting dates fall back to manual. Museum progress uses saved item IDs. Pocket detection reads player inventory. Chest detection looks for chest-related records and nested inventories and may miss storage formats.
+
+Preserve the package ID, manual storage key, touch calendar and compact header. Avoid native dropdowns because they crashed an early Thor session.
 
 ## Research before changing the layout
 
