@@ -12,14 +12,18 @@ def runtime(tmp):
     source='https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json'
     with urlopen(source,timeout=60) as r: meta=json.load(r)
     rt=next(x['runtime'] for x in meta['releases'] if x.get('runtime',{}).get('version')==meta['latest-runtime'])
-    asset=next(x for x in rt['files'] if x['rid']=='win-x64' and x['url'].endswith('.zip'))
+    asset=next(x for x in rt['files'] if x['rid']=='win-x64' and x['url'].endswith('/dotnet-runtime-'+rt['version']+'-win-x64.zip'))
     url=asset['url']
     if not url.startswith('https://builds.dotnet.microsoft.com/dotnet/Runtime/'):raise ValueError(url)
+    print('Runtime:',url,flush=True)
     with urlopen(url,timeout=90) as r: data=r.read(128*1024*1024)
     if hashlib.sha512(data).hexdigest()!=asset['hash'].lower():raise ValueError('Microsoft runtime SHA512 mismatch')
     with zipfile.ZipFile(io.BytesIO(data)) as z:
-        if 'dotnet.exe' not in z.namelist():raise ValueError('Missing dotnet host')
         z.extractall(tmp/'runtime')
+    # The apphost loads hostfxr and CoreCLR directly. No dotnet CLI is invoked.
+    for suffix in ['host/fxr/*/hostfxr.dll','shared/Microsoft.NETCore.App/*/coreclr.dll']:
+        if not any((tmp/'runtime').glob(suffix)):
+            raise ValueError('Missing '+suffix+' in '+url+' '+repr(z.namelist()[:8]))
     return dict(url=url,sha256=hashlib.sha256(data).hexdigest(),unzip=True,to='MJ/runtime')
 
 def package(files,download,validator):
@@ -61,6 +65,7 @@ def main():
         for exe in ['Apply.exe','JournalLauncher.exe']:
             if subprocess.run([str(files/exe)],cwd=tmp,env=env,timeout=45).returncode!=2:
                 raise RuntimeError(exe+' failed its startup guard')
+        print('Payload bytes',sum(f.stat().st_size for f in files.rglob('*') if f.is_file()),flush=True)
         data=package(files,download,check)
         name='Mistria-Journal-0.6.0-lab.2-Windows.ddcompanion'
         (out/name).write_bytes(data)
