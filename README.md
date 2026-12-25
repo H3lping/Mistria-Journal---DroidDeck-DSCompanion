@@ -1,4 +1,17 @@
-# Mistria Journal for DroidDeck · Linux
+# Mistria Journal for DroidDeck
+
+A second-screen companion for *Fields of Mistria*. The game HUD stays on the top screen.
+
+| Build | Game | Status |
+| --- | --- | --- |
+| [Windows integration lab](windows/README.md) | Windows through Proton | Development only. Automatic installation and live coordinates require hardware verification. |
+| [Linux Preview 1](#linux-preview-1) | Native Linux | Earlier versions tested on an AYN Thor Max. Requires the legacy launch option below. |
+
+**The Windows lab targets DroidDeck’s built-in Packages flow.** Enable the package and launch normally. It uses a package-managed executable redirect and needs no custom Steam launch options on a clean installation. Do not combine it with the Linux reader or use the old script for Windows. The lab has no official catalog listing. Keep your working setup until the Windows checks and [device tests](TESTING.md) pass.
+
+[Build results](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/actions/workflows/droiddeck.yml) · [Roadmap](ROADMAP.md) · [Credits](CREDITS.md)
+
+## Linux Preview 1
 
 **v0.5.0 Preview 1 · Native Linux build of Fields of Mistria · Steam app 2142790**
 
@@ -52,4 +65,4 @@ The reader writes a small local status file in the game folder. It leaves saves 
 
 [Source](companion/) · [Development](docs/DEVELOPMENT.md) · [Features](docs/FEATURES.md) · [Roadmap](ROADMAP.md) · [Credits and data sources](CREDITS.md)
 
-Unofficial fan project. No project license has been selected.
+Unofficial fan project. See the existing [MIT license](LICENSE) and [third-party credits](CREDITS.md).

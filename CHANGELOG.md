@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Windows lab 0.6.0-lab.2
+
+Adds a Windows/Proton package build, an isolated MOMI installation experiment, a read-only position relay and newest-save fallback. No hardware verification or catalog approval yet. The Linux preview stays available unchanged.
+
 ## v0.5.0-preview.1 · Linux
 
 Added illustrated valley and town maps, pan and zoom, a persistent destination flag, partial villager schedule estimates and area links from museum items. Experimental saved-area detection uses recognized room names. [Preview notes](downloads/v0.5.0-preview.1.md)

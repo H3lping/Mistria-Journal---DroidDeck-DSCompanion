@@ -1,0 +1,6 @@
+{
+ "format":1,"name":"Mistria Journal • Windows Lab","author":"Codex","id":"mistria-journal-win-lab","version":"0.6.0-lab.2",
+ "games":[{"steam":2142790}],"page":"page/index.html","permissions":["game-files:read"],
+ "link":{"listen":"tcp://127.0.0.1:26791","framing":"lines","token":true},
+ "install":{"files":[{"from":"game/MJ","to":"MJ"}],"exe":{"replace":"FieldsOfMistria.exe","with":"MJ/JournalLauncher.exe"}}
+}

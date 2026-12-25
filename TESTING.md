@@ -1,3 +1,14 @@
+# Windows lab verification
+
+The Windows lab is experimental. Use a disposable clean install and backup saves. The Linux instructions below apply only to the old preview.
+
+- [ ] Run the [build checks](windows/README.md) and record the workflow run, package version, SHA-256 and size. Inspect the generated manifest, permissions, notices and runtime download.
+- [ ] Test with `droiddeckctl companion push` and a clean package import. Record device, DroidDeck, Proton and game versions and capture both screens. Confirm no extra manual steps or Steam edits. Confirm the entire HUD stays on top.
+- [ ] Verify normal game launch, correct save identity and controller input. Walk without saving and check new X/Y values in the map and diagnostics. Disconnect, reconnect and confirm stale coordinates clear.
+- [ ] Compare dates, museum sets, gifts and pockets against the newest save. Check multiple farms and unverified chests. Check both manual and automatic modes.
+- [ ] Test insufficient space, existing mods, failed install, cold start, suspend/resume, interrupted exit, update, disable and removal. Verify original files, normal startup, unchanged Steam options and no stranded temporary copies.
+- [ ] Review dependency redistribution, licenses and attribution. Only after hardware verification, prepare an immutable tagged release with the exact tested asset. Match catalog ID, permissions, version, games, size and SHA-256, add a real device screenshot and run `python tools/validate.py --download --only mistria-journal-win-lab` against the proposed sorted catalog entry. A local structure check alone does not confer Verified status.
+
 # Testing the Linux preview in DroidDeck
 
 [Installation and Steam launch options](README.md#install-and-set-steam-launch-options)

@@ -1,0 +1,16 @@
+main.atlas{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.maptools{display:flex;gap:.28em;padding:.23em .45em;align-items:center;background:#241d31}
+.maptools button{padding:.2em .52em;min-width:2.3em;min-height:2.28em;font-size:.9em}
+.maptools .focus{flex:1;color:#ffe2a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#atlasPort{background:#132636;flex:1;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#atlasPort::-webkit-scrollbar{display:none}
+#sheet{position:relative;margin:auto;isolation:isolate;background-size:100% 100%;image-rendering:pixelated;touch-action:pan-x pan-y}
+#sheet button{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;min-height:38px;min-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;white-space:nowrap;line-height:1.18;font-weight:750}
+#sheet button span{background:#241e35f5;border:1.5px solid #fff2bc;border-radius:7px;box-shadow:0 2px 1px #11233775;color:#fff9dc;padding:2px 5px}
+#sheet button:active span,#sheet .target span{background:#ffe480;color:#432c32;border-color:white}
+#sheet .saved span{border-color:#64ffcf;box-shadow:0 0 0 2px #115653}
+#sheet em{font-size:.94em;font-style:normal;color:#172922;background:#92ffd7;padding:2px 5px;border-radius:7px}
+#sheet .who{background:#ffd6e7;color:#532444}
+.mapline{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin:.5em 0}
+.mapline button{flex:1;padding:.2em;min-width:2.5em}
+.mapnote{font-size:.86em;color:#d4c5df;margin:.5em 0}
