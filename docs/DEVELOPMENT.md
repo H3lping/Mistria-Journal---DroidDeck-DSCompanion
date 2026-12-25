@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Specifications](FEATURES.md) · [Manual tests](../TESTING.md)
 
-## Build the Linux companion
+## Windows integration\n\nSee [the Windows lab](../windows/README.md) and [device checklist](../TESTING.md). Only the legacy Linux reader uses a Steam launch option.\n\n## Build the Linux companion
 
 From the repository root, run the following with Python 3 on Linux.
 
