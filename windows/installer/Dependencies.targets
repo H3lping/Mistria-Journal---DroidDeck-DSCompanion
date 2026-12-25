@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Update="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+    <PackageReference Update="SixLabors.ImageSharp" Version="3.2.1" />
+    <PackageReference Update="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

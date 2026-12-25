@@ -27,3 +27,7 @@ For independent tests use Node and Linux with Python 3.12 and free loopback port
     python windows/test_package.py path/to/catalog/tools/validate.py
 
 These tests use simulated game and mod processes, a real local socket, test saves, a mocked DOM and placeholder binaries. They cannot establish Android, Proton or game compatibility. See [credits](../CREDITS.md) for attribution.
+
+### Installer dependency review
+
+The builder copies the pinned installer library into temporary build storage, applies [dependency updates](installer/Dependencies.targets) and adapts the SharpCompress archive factory call. This is a modified build of MOMI. The upstream checkout stays unchanged. Only the packaged journal mod directory is expected. High and critical NuGet audit findings on that library fail the build.
