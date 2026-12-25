@@ -30,4 +30,4 @@ These tests use simulated game and mod processes, a real local socket, test save
 
 ### Installer dependency review
 
-The builder copies the pinned installer library into temporary build storage, applies [dependency updates](installer/Dependencies.targets) and adapts the SharpCompress archive factory call. This is a modified build of MOMI. The upstream checkout stays unchanged. Only the packaged journal mod directory is expected. High and critical NuGet audit findings on that library fail the build.
+The helper compiles only the pinned MOMI script staging engine and TOML utilities. It includes the MMAPI framework, generates the catalog and supporting scripts, and writes only the journal and required script changes into a disposable archive. It verifies each changed entry before attempting launch. It does not process third-party mod packages or images. This is a custom subset, without the full installer’s mod lint and game compilation checks. A successful archive check cannot prove the game can execute those scripts. High and critical NuGet audit findings fail the helper build.

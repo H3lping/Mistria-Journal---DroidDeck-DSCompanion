@@ -6,7 +6,5 @@
 <Nullable>enable</Nullable>
 <PublishSingleFile>false</PublishSingleFile>
 </PropertyGroup>
-<ItemGroup>
-<ProjectReference Include="$(MomiRoot)/ModsOfMistriaInstallerLib/ModsOfMistriaInstallerLib.csproj" />
-</ItemGroup>
+<Import Project="Dependencies.targets" />
 </Project>

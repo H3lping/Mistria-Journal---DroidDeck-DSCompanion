@@ -54,15 +54,7 @@ def main():
         files=tmp/'payload'
         files.mkdir()
         subprocess.run([sys.executable,'-m','PyInstaller','--onefile','--noconsole','--clean','--noconfirm','--name','JournalLauncher','--distpath',str(files),'--specpath',tmpdir,'--workpath',str(tmp/'work'),str(ROOT/'src/launcher.py')],check=True)
-        # Work on a temporary source copy. Keep the pinned checkout unchanged.
-        library=tmp/'ModsOfMistriaInstallerLib'
-        shutil.copytree(momi/library.name,library,ignore=shutil.ignore_patterns('bin','obj'))
-        targets=ROOT/'installer/Dependencies.targets'
-        shutil.copyfile(targets,library/'Directory.Build.targets')
-        rar=library/'ModTypes/RarMod.cs'
-        original=rar.read_text(encoding='utf-8-sig')
-        rar.write_text(original.replace('RarArchive.Open(rarPath)', '(RarArchive)RarArchive.OpenArchive(rarPath)'),encoding='utf-8')
-        subprocess.run(['dotnet','publish',str(ROOT/'installer/Apply.csproj'),'-c','Release','-r','win-x64','--self-contained','false','-p:MomiRoot='+str(tmp),'-o',str(files)],check=True)
+        subprocess.run(['dotnet','publish',str(ROOT/'installer/Apply.csproj'),'-c','Release','-r','win-x64','--self-contained','false','-p:MomiRoot='+str(momi),'-o',str(files)],check=True)
         notices=files/'notices'
         notices.mkdir()
         for src,dest in [(momi/'LICENCE.txt','MOMI.txt'),(momi/'ModsOfMistriaInstallerLib/Seam/Payload/mmapi/LICENSE','MMAPI.txt'),(ROOT.parent/'LICENSE','Journal.txt'),(ROOT.parent/'CREDITS.md','CREDITS.md')]:
