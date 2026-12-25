@@ -47,3 +47,10 @@ try {
     }
     return 0;
 } catch (Exception) { return 6; }
+
+// Adapter for the staging engine's diagnostic callback. No file or network logging.
+namespace Garethp.ModsOfMistriaInstallerLib {
+    internal static class Logger {
+        internal static void Log(string message) => Console.Error.WriteLine(message);
+    }
+}
