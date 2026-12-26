@@ -19,6 +19,15 @@ The Linux preview includes the interactive valley and town maps, destination pin
 - [ ] Redesign the journal with cream pages, pastel icon tabs, portraits, hearts and gift grids. Keep the slim date header, cog and responsive touch targets. Use original or licensed art.
 - [ ] Keep green donation checks and yellow ownership indicators distinct. Distinguish unavailable inventory from an item confirmed missing. Keep seasonal priorities on Today.
 
+## Villagers tab
+
+- [ ] Rename the Friends tab to **Villagers**. Match the two-page layout of the in-game Villagers menu.
+  - [ ] On the left, show a scrollable alphabetical list with a small villager sprite beside each name, hearts, friendship progress and talk/gift indicators where available. Highlight the selected row.
+  - [ ] Tap a row to update the right page without losing the list position. Include a larger portrait, birthday, occupation, relationship status and separate Loved Gifts and Liked Gifts icon grids.
+  - [ ] Add a persistent **Show all gifts** toggle in Settings. When off, reveal only preferences discovered in the active farm’s save. Show locks for undiscovered gifts. If the save cannot be verified, show an unavailable notice and keep gifts hidden.
+  - [ ] When on, fill both grids from the full wiki preference lists. Verify coverage and record the wiki revision. Never write discoveries to the save.
+  - [ ] Highlight owned gifts with verified pocket or chest sources only for revealed items. Check that hidden preferences stay hidden across all tabs, farm changes and restarts.
+
 ## Ongoing preview testing
 
 - Investigate a reliable read-only source for live player and villager movement. Keep the entire HUD on the top screen.
