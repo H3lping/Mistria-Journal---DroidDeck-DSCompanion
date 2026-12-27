@@ -1,34 +1,76 @@
 # Mistria Journal for DroidDeck
 
-**v0.6.1 · Windows Steam build of Fields of Mistria · Proton 11 ARM64 · AYN Thor Max**
+Mistria Journal puts a **Fields of Mistria** companion on your handheld’s lower touchscreen. Keep playing on the top screen while you find a villager, check a gift or see what to bring for a request. The game HUD stays in place.
 
-[Download Mistria Journal for Windows](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.6.1/Mistria-Journal-v0.6.1-Windows.ddcompanion) · [Checksum](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.6.1/Mistria-Journal-v0.6.1-Windows.ddcompanion.sha256) · [Release notes](RELEASE.md)
+[**Download v0.7.0 for Windows**](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.7.0/Mistria-Journal-v0.7.0-Windows.ddcompanion) · [SHA-256](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.7.0/Mistria-Journal-v0.7.0-Windows.ddcompanion.sha256) · [Release notes](RELEASE.md) · [Setup](#setup)
 
-Tested on AYN Thor Max with DroidDeck v0.9 and Proton 11 ARM64 using the Windows Steam release of Fields of Mistria 1.0.9 (App ID 2142790). The game displays “Modified” while the Journal mod is active. Earlier testing used DroidDeck Preview 0.8.0085 (7073a22).
+## Features
 
-Mistria Journal puts the map, villagers, birthdays, gifts and museum checklist on the lower touchscreen. The game HUD stays on top.
+- **Today** tracks birthdays, the calendar and seasonal finds.
+- **Villagers** shows where people are, their gift preferences and whether you’ve talked or given a gift today.
+- **Museum** tracks 409 entries across four wings and suggests donations from your supplies.
+- **Map** follows your area across ten illustrated views. Tap a building to see who’s inside.
+- **Quests** pairs the active journal with objectives, requester links, materials, rewards and available festival dates.
+- **Supplies** checks pockets and recognizable chest items. Saved counts stay separate from live inventory.
+
+## Showcase
+
+These screenshots show the companion running with sample data. Select an image to enlarge it.
+
+### Today
+
+| Upcoming birthdays and seasonal finds | Browse any day of the year |
+| :---: | :---: |
+| <a href="docs/showcase/today.png"><img src="docs/showcase/today.png" width="315" alt="Upcoming birthdays and seasonal finds"></a> | <a href="docs/showcase/calendar.png"><img src="docs/showcase/calendar.png" width="315" alt="Browse any day of the year"></a> |
+
+### Villagers
+
+| Locations and daily interactions | Gift ideas for Celine |
+| :---: | :---: |
+| <a href="docs/showcase/villagers.png"><img src="docs/showcase/villagers.png" width="315" alt="Locations and daily interactions"></a> | <a href="docs/showcase/gifts.png"><img src="docs/showcase/gifts.png" width="315" alt="Gift ideas for Celine"></a> |
+
+### Museum
+
+| Donation progress by collection | Spring Ocean checklist |
+| :---: | :---: |
+| <a href="docs/showcase/museum.png"><img src="docs/showcase/museum.png" width="315" alt="Donation progress by collection"></a> | <a href="docs/showcase/collection.png"><img src="docs/showcase/collection.png" width="315" alt="Spring Ocean checklist"></a> |
+
+### Map
+
+[Open the full ten-map atlas](docs/maps.png)
+
+| Mistria and its buildings | Beach and Lighthouse |
+| :---: | :---: |
+| <a href="docs/showcase/town.png"><img src="docs/showcase/town.png" width="315" alt="Mistria and its buildings"></a> | <a href="docs/showcase/beach.png"><img src="docs/showcase/beach.png" width="315" alt="Beach and Lighthouse"></a> |
+
+### Quests
+
+| Story objectives and progress | Hay request and saved chest count |
+| :---: | :---: |
+| <a href="docs/showcase/quest.png"><img src="docs/showcase/quest.png" width="315" alt="Story objectives and progress"></a> | <a href="docs/showcase/request.png"><img src="docs/showcase/request.png" width="315" alt="Hay request and saved chest count"></a> |
+
+### Supplies and settings
+
+| Hotbar items and quantities | Connection and data checks |
+| :---: | :---: |
+| <a href="docs/showcase/pockets.png"><img src="docs/showcase/pockets.png" width="315" alt="Hotbar items and quantities"></a> | <a href="docs/showcase/diagnostics.png"><img src="docs/showcase/diagnostics.png" width="315" alt="Connection and data checks"></a> |
 
 ## Setup
+
+Development hardware and game version · AYN Thor Max, DroidDeck v0.9, Proton 11 ARM64, Windows Steam build of Fields of Mistria **1.0.9** (App ID 2142790). The game displays “Modified” while the companion mod is active. See the [test record](TESTING.md) for coverage.
+
 
 1. Close the game. Select the Windows Steam build and Proton 11 ARM64 in DroidDeck. Disable the older Linux companion and remove only its journal-specific launch wrapper if previously configured. Preserve unrelated Steam options.
 2. Choose the Windows .ddcompanion asset from [Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases). Keep the file packaged. Open Companion → Packages → All companions and import it.
 3. Enable Mistria Journal for Fields of Mistria and launch normally. The first setup needs the runtime download and temporary disk space for the game copy.
 4. Load a farm. Open Map and check that the live area matches the upper screen. Use Find me to resume following after browsing.
 
-No Windows launch options or desktop steps are needed. The package keeps the Windows lab ID for upgrades. With the game closed, import the new package and check Settings → Diagnostics for v0.6.1. The mod helper now runs without a console window to prevent the black screen seen during launch. Disable the companion with the game closed to return to normal startup. The [older native Linux setup](docs/LINUX-0.5.md) has separate instructions.
+No Windows launch options or desktop steps are needed. The package keeps the Windows lab ID for upgrades. With the game closed, import the new package and check Settings → Diagnostics for v0.7.0. The mod helper now runs without a console window to prevent the black screen seen during launch. Disable the companion with the game closed to return to normal startup. The [older native Linux setup](docs/LINUX-0.5.md) has separate instructions.
 
-## Using the journal
+## Reading chest results
 
-[View all ten maps](docs/maps.png) · [Report a problem](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/issues)
+If a request needs five Hay and the last save recorded six, the quest shows **Chest · last save ×6**. That count can lag behind a transfer. Some chests may be unavailable even while open. A missing match doesn’t mean your chest is empty.
 
-![Illustrated valley overview](windows/page/valley.png)
+[Features and limits](docs/FEATURES.md) · [Troubleshooting](TESTING.md) · [Development](docs/DEVELOPMENT.md) · [Changes](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Tasks](TODO.md) · [Credits](CREDITS.md) · [Report an issue](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/issues)
 
-- **Today** shows the calendar, birthdays and seasonal collection suggestions.
-- **Villagers** shows reported rooms, friendship points and daily gift and conversation status. An asterisk marks an inference from availability flags. Saved chest matches can lag behind gameplay.
-- **Museum** tracks donations and supports saved or manual fallback when a complete live checklist is unavailable.
-- **Map** opens the reported area. Tap an exit to browse, Valley for the overview or Find me to follow again. Locations indicate a room or area. Manual hours use schedule estimates.
-- **Settings** keeps technical information under Diagnostics.
-
-See [Features](docs/FEATURES.md), [Testing and troubleshooting](TESTING.md), [Development](docs/DEVELOPMENT.md), [Changes](CHANGELOG.md), [Roadmap](ROADMAP.md), [Tasks](TODO.md) and [Credits](CREDITS.md).
-
-Helping maintains and tests the project. OpenAI’s ChatGPT (Codex) generated code and documentation. This unofficial fan project is distributed under the [MIT license](LICENSE) with separate third-party notices.
+Helping maintains and tests this unofficial fan project. OpenAI’s ChatGPT (Codex) generated code and documentation. See the [MIT license](LICENSE) and third-party notices.

@@ -2,6 +2,14 @@
 
 [Roadmap](ROADMAP.md) · [Device tests](TESTING.md)
 
+## v0.7.0 Windows
+
+- [x] Show live quests, stage progress, requester links, guide objectives, materials and rewards.
+- [x] Check saved and live supplies, including aliases and matches with missing quantities.
+- [x] Exercise quest updates, disconnects and save mismatches in local fixtures.
+- [ ] Verify Hay and Breath of Spring on hardware. Compare the same item in Villagers and Quests before and after a save, including a chest transfer.
+- [ ] Confirm acceptance, progress, completion and a farm change on the handheld.
+
 ## v0.6.1 Windows
 
 - [x] Preserve the package identity and the silent launcher confirmed on DroidDeck v0.9.
@@ -13,7 +21,6 @@
 
 ## Next milestones
 
-- [ ] v0.7 — Read active story quests and requests. Verify objectives, progress, deadlines and farm changes.
 - [ ] v0.8 — Build a touch-friendly journal with two-page villager profiles, gift discovery controls and museum item grids. Preserve the map style and upper-screen HUD.
 - [ ] v0.9 — Test suspend, reconnect, battery impact, upgrades and removal.
 - [ ] v1.0 — Verify clean installation and prepare the separate DroidDeck catalog submission.

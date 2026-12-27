@@ -2,7 +2,7 @@ const files=['Maybe.toml','asset_packs.toml','audio/Master.meta.toml','audio/Str
 let running=false,results=[],statusText='Ready'
 function report(){
  const dd=window.droiddeck,app=Number(dd?.info?.appId)||'Unknown'
- return '<div class=row><h2>Windows v0.6.1 · '+innerWidth+' × '+innerHeight+'</h2>'+btn('Run check','scan()')+'</div><section><div class=row>Steam app <b>'+app+'</b></div><div class=row>File access <b>'+(!dd?'No bridge':dd.info?.gameFiles?'Enabled':dd.info?.gameFiles===false?'Disabled':'Unknown')+'</b></div></section><div class=row><strong>'+statusText+'</strong><small>Read only</small></div><section>'+files.map((file,i)=>'<div class=row><span>'+file+'</span><b>'+ (results[i]||'—')+'</b></div>').join('')+'</section><p class=dim>'+"Install files only"+'</p><small>Game files do not confirm a live connection.</small>'
+ return '<div class=row><h2>Windows v0.7.0 · '+innerWidth+' × '+innerHeight+'</h2>'+btn('Run check','scan()')+'</div><section><div class=row>Steam app <b>'+app+'</b></div><div class=row>File access <b>'+(!dd?'No bridge':dd.info?.gameFiles?'Enabled':dd.info?.gameFiles===false?'Disabled':'Unknown')+'</b></div></section><div class=row><strong>'+statusText+'</strong><small>Read only</small></div><section>'+files.map((file,i)=>'<div class=row><span>'+file+'</span><b>'+ (results[i]||'—')+'</b></div>').join('')+'</section><p class=dim>'+"Install files only"+'</p><small>Game files do not confirm a live connection.</small>'
 }
 async function scan(){
  if(running)return

@@ -67,7 +67,7 @@ def main():
                 raise RuntimeError(exe+' failed its startup guard')
         print('Payload bytes',sum(f.stat().st_size for f in files.rglob('*') if f.is_file()),flush=True)
         data=package(files,download,check)
-        name='Mistria-Journal-v0.6.1-Windows.ddcompanion'
+        name='Mistria-Journal-v0.7.0-Windows.ddcompanion'
         (out/name).write_bytes(data)
         (out/'SHA256SUMS.txt').write_text(hashlib.sha256(data).hexdigest()+'  '+name+'\n')
         (out/'runtime.json').write_text(json.dumps(download,indent=2))

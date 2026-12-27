@@ -29,7 +29,8 @@ function receive(line){
  const bag=stock(obj.Pockets),chest=stock(obj.Chests)
  const clock=Object.entries(obj.Clock||{}).filter(([k,v])=>/^[a-z_.0-9]{1,70}$/.test(k)&&Number.isFinite(v)).slice(0,24)
  const scan=['tagged','groups','slots'].map(k=>Number.isSafeInteger(obj.Scan?.[k])?obj.Scan[k]:'—')
- const next={area:Number.isInteger(obj.Area)&&placeName(obj.Area)?obj.Area:null,scan,bag,chest,clock,seen:Number(obj.Seen)||0,matched:Number(obj.Matched)||0,Date:date,Crops:crops,Slot:obj.Slot,Status:obj.Status}
+ const counts=(keys,values)=>Object.fromEntries((keys||[]).filter(k=>Number.isSafeInteger(values?.[k])&&values[k]>0).map(k=>[k,values[k]]))
+ const next={qBag:counts(bag,obj.QuestBag),qChest:counts(chest,obj.QuestChest),area:Number.isInteger(obj.Area)&&placeName(obj.Area)?obj.Area:null,scan,bag,chest,clock,seen:Number(obj.Seen)||0,matched:Number(obj.Matched)||0,Date:date,Crops:crops,Slot:obj.Slot,Status:obj.Status}
  clearTimeout(expiry);expiry=setTimeout(()=>{bridge='Helper idle';snap=null;draw()},18000)
  if(JSON.stringify(next)===JSON.stringify(snap))return
  snap=next;bridge=obj.Status

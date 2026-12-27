@@ -3902,12 +3902,16 @@ function mj61_open() {
     var _active=global[$ "__active_menu"];
     var _storage=global[$ "__storage_menu"];
     var _ui=global[$ "__ui"];
-    var _other=[global[$ "__menu"],global[$ "__current_menu"],mj6_get(_ui,"menu"),mj6_get(_ui,"active_menu"),mj6_get(_ui,"chest_menu"),mj6_get(_ari,"menu"),mj6_get(_ari,"active_menu"),mj6_get(_menu,"container"),mj6_get(_active,"container")];
+    var _other=[_menu,_active,_storage,_ui,global[$ "__menu"],global[$ "__current_menu"],mj6_get(_ui,"menu"),mj6_get(_ui,"active_menu"),mj6_get(_ui,"chest_menu"),mj6_get(_ari,"menu"),mj6_get(_ari,"active_menu"),mj6_get(_menu,"container"),mj6_get(_active,"container")];
     for (var _k=0;_k<array_length(_other);_k++) {
         var _target=mj6_get(_other[_k],"chest_inventory");
         if (_target==undefined) _target=mj6_get(_other[_k],"open_chest");
         if (_target==undefined) _target=mj6_get(_other[_k],"chest");
         if (_target==undefined) _target=mj6_get(_other[_k],"chest_slots");
+        if (_target==undefined) _target=mj6_get(_other[_k],"current_chest");
+        if (_target==undefined) _target=mj6_get(_other[_k],"open_chest_inventory");
+        if (_target==undefined) _target=mj6_get(_other[_k],"storage_inventory");
+        if (_target==undefined) _target=mj6_get(_other[_k],"chest_contents");
         if (is_array(_target) || is_struct(_target)) {
             var _box=mj66_chest_slots(_target);
             if (is_array(_box)) return _box;
@@ -4072,6 +4076,352 @@ function mj66_schema(_m,_r,_j) {
     }
     if (_group==3) mj6_send(_m,106+_chunk,_bits); else mj6_send(_m,84+_index,_bits);
 }
+function mj7_code(_key) {
+    switch (_key) {
+        case "apiaries_and_terrariums": return 1;
+        case "breaking_the_final_seal": return 2;
+        case "breaking_the_fire_seal": return 3;
+        case "breaking_the_ruins_seal": return 4;
+        case "complete_the_museum": return 5;
+        case "cop_some_ore": return 6;
+        case "crafting_tutorial": return 7;
+        case "creating_the_void_mass": return 8;
+        case "delivering_the_sealing_scroll": return 9;
+        case "do_a_bro_a_favor": return 10;
+        case "find_the_magic_key": return 11;
+        case "find_the_weathervane": return 12;
+        case "friday_at_the_sleeping_dragon_inn": return 13;
+        case "gossip_for_elsie": return 14;
+        case "greet_the_townsfolk": return 15;
+        case "greet_the_vendors": return 16;
+        case "jos_cooking_class": return 17;
+        case "lost_and_found": return 18;
+        case "meet_the_new_vendors": return 19;
+        case "museum_donation_wanted": return 20;
+        case "procuring_the_sealing_scroll": return 21;
+        case "reach_copper_star_town_rank": return 22;
+        case "reach_diamond_star_town_rank": return 23;
+        case "reach_emerald_star_town_rank": return 24;
+        case "reach_gold_star_town_rank": return 25;
+        case "reach_iron_star_town_rank": return 26;
+        case "reach_mistril_star_town_rank": return 27;
+        case "reach_ruby_star_town_rank": return 28;
+        case "reach_sapphire_star_town_rank": return 29;
+        case "reach_silver_star_town_rank": return 30;
+        case "repair_haydens_barn": return 31;
+        case "repair_the_beach_bridge": return 32;
+        case "repair_the_bell_tower": return 33;
+        case "repair_the_bridge": return 34;
+        case "repair_the_general_store": return 35;
+        case "repair_the_inn": return 36;
+        case "repair_the_mill": return 37;
+        case "repair_the_summit_stairs": return 38;
+        case "replenishing_mistrias_food_reserves_1": return 39;
+        case "replenishing_mistrias_food_reserves_2": return 40;
+        case "somethings_bugging_me": return 41;
+        case "stinky_stamina_potion": return 42;
+        case "stone_refinery": return 43;
+        case "tea_with_hayden": return 44;
+        case "the_animal_festival": return 45;
+        case "the_dragonsworn_tablet": return 46;
+        case "the_earth_tablet": return 47;
+        case "the_fire_tablet": return 48;
+        case "the_harvest_festival": return 49;
+        case "the_shooting_star_festival": return 50;
+        case "the_spring_festival": return 51;
+        case "the_water_tablet": return 52;
+        case "unlocking_the_mines_pt_1": return 53;
+        case "unlocking_the_mines_pt_2": return 54;
+        case "upgrade_the_carpenters_shop": return 55;
+        case "upgrade_the_saturday_market": return 56;
+        case "upgrade_the_saturday_market_plaza": return 57;
+        case "request_for_a_miners_pickaxe": return 58;
+        case "request_for_a_red_toadstool": return 59;
+        case "request_for_a_rock": return 60;
+        case "request_for_acorn": return 61;
+        case "request_for_apple": return 62;
+        case "request_for_apple_pie": return 63;
+        case "request_for_armored_bass": return 64;
+        case "request_for_bait": return 65;
+        case "request_for_baked_potato": return 66;
+        case "request_for_basil_thyme": return 67;
+        case "request_for_beet": return 68;
+        case "request_for_beet_soup": return 69;
+        case "request_for_bell_berries": return 70;
+        case "request_for_bell_berry_bakewell": return 71;
+        case "request_for_berries": return 72;
+        case "request_for_berries_gold": return 73;
+        case "request_for_bird_house": return 74;
+        case "request_for_blackberries": return 75;
+        case "request_for_blackberries_2": return 76;
+        case "request_for_blueberries": return 77;
+        case "request_for_blueberry_jam": return 78;
+        case "request_for_bomb": return 79;
+        case "request_for_breath_of_flame": return 80;
+        case "request_for_bristles": return 81;
+        case "request_for_broccoli": return 82;
+        case "request_for_bull_horn": return 83;
+        case "request_for_burdock_root": return 84;
+        case "request_for_butter": return 85;
+        case "request_for_butterfly": return 86;
+        case "request_for_cabbage": return 87;
+        case "request_for_carrot": return 88;
+        case "request_for_caterpillar": return 89;
+        case "request_for_catfish": return 90;
+        case "request_for_cauliflower": return 91;
+        case "request_for_cheese": return 92;
+        case "request_for_cherry_tart": return 93;
+        case "request_for_chestnuts": return 94;
+        case "request_for_chili_pepper": return 95;
+        case "request_for_clam": return 96;
+        case "request_for_clay": return 97;
+        case "request_for_coconuts": return 98;
+        case "request_for_coconuts_2": return 99;
+        case "request_for_cod": return 100;
+        case "request_for_coelacanth": return 101;
+        case "request_for_coffee": return 102;
+        case "request_for_common_bait": return 103;
+        case "request_for_common_pheromone": return 104;
+        case "request_for_copper": return 105;
+        case "request_for_copper_beetle": return 106;
+        case "request_for_copper_ingot": return 107;
+        case "request_for_copper_net": return 108;
+        case "request_for_copper_shovel": return 109;
+        case "request_for_coral": return 110;
+        case "request_for_corn": return 111;
+        case "request_for_corrupted_mistril_sword": return 112;
+        case "request_for_crab": return 113;
+        case "request_for_cranberry_orange": return 114;
+        case "request_for_crocus": return 115;
+        case "request_for_crystal": return 116;
+        case "request_for_crystal_berries": return 117;
+        case "request_for_cucumbers": return 118;
+        case "request_for_daikon": return 119;
+        case "request_for_deep_earthworm": return 120;
+        case "request_for_deluxe_honey": return 121;
+        case "request_for_diamond": return 122;
+        case "request_for_dill": return 123;
+        case "request_for_dog_treat": return 124;
+        case "request_for_dragon_forged_bracelet": return 125;
+        case "request_for_dragon_forged_core": return 126;
+        case "request_for_dragon_horn_beetle": return 127;
+        case "request_for_duck_egg": return 128;
+        case "request_for_duck_mayonnaise": return 129;
+        case "request_for_earthshroom": return 130;
+        case "request_for_eel": return 131;
+        case "request_for_egg": return 132;
+        case "request_for_emerald": return 133;
+        case "request_for_emeralds": return 134;
+        case "request_for_fennel": return 135;
+        case "request_for_fiddlehead": return 136;
+        case "request_for_fire_crystal": return 137;
+        case "request_for_fire_wasp": return 138;
+        case "request_for_fog_orchid": return 139;
+        case "request_for_freshwater_oyster": return 140;
+        case "request_for_fried_rice": return 141;
+        case "request_for_frog": return 142;
+        case "request_for_gardening_supplies": return 143;
+        case "request_for_garlic": return 144;
+        case "request_for_glass": return 145;
+        case "request_for_glowberry": return 146;
+        case "request_for_glowing_mushroom": return 147;
+        case "request_for_goby": return 148;
+        case "request_for_gold_ingots": return 149;
+        case "request_for_gold_ore": return 150;
+        case "request_for_golden_butter": return 151;
+        case "request_for_golden_cookies": return 152;
+        case "request_for_golden_duck_mayonnaise": return 153;
+        case "request_for_grilled_corn": return 154;
+        case "request_for_hard_wood": return 155;
+        case "request_for_hay": return 156;
+        case "request_for_haybale": return 157;
+        case "request_for_heather": return 158;
+        case "request_for_holly": return 159;
+        case "request_for_horse_hair": return 160;
+        case "request_for_horseradish_salmon": return 161;
+        case "request_for_ice": return 162;
+        case "request_for_iron": return 163;
+        case "request_for_iron_armor": return 164;
+        case "request_for_iron_ingot": return 165;
+        case "request_for_iron_shovel": return 166;
+        case "request_for_iron_watering_can": return 167;
+        case "request_for_lake_trout": return 168;
+        case "request_for_latte": return 169;
+        case "request_for_legendary_honey": return 170;
+        case "request_for_lemon": return 171;
+        case "request_for_lobster": return 172;
+        case "request_for_materials": return 173;
+        case "request_for_middlemist": return 174;
+        case "request_for_milk": return 175;
+        case "request_for_mistril_ingot": return 176;
+        case "request_for_mistril_ore": return 177;
+        case "request_for_monster_core": return 178;
+        case "request_for_monster_fang": return 179;
+        case "request_for_monster_horn": return 180;
+        case "request_for_monster_mash": return 181;
+        case "request_for_monster_powder": return 182;
+        case "request_for_monster_shell": return 183;
+        case "request_for_mont_blanc": return 184;
+        case "request_for_moon": return 185;
+        case "request_for_moon_fruit": return 186;
+        case "request_for_more_wildberries": return 187;
+        case "request_for_morel_mushroom": return 188;
+        case "request_for_mullet": return 189;
+        case "request_for_mushroom_rice": return 190;
+        case "request_for_night_queen": return 191;
+        case "request_for_noodles": return 192;
+        case "request_for_obsidian": return 193;
+        case "request_for_onion": return 194;
+        case "request_for_orange": return 195;
+        case "request_for_oyster_mushrooms": return 196;
+        case "request_for_peaches": return 197;
+        case "request_for_pear": return 198;
+        case "request_for_peas": return 199;
+        case "request_for_perch": return 200;
+        case "request_for_pike": return 201;
+        case "request_for_pineshrooms": return 202;
+        case "request_for_pink_diamond": return 203;
+        case "request_for_pink_scallop_shell": return 204;
+        case "request_for_poached_pear": return 205;
+        case "request_for_pomegranate": return 206;
+        case "request_for_pomegranate_juice": return 207;
+        case "request_for_pond_skater": return 208;
+        case "request_for_potted_plant": return 209;
+        case "request_for_premium_honey": return 210;
+        case "request_for_pudding": return 211;
+        case "request_for_pumpkin": return 212;
+        case "request_for_pumpkin_pie": return 213;
+        case "request_for_rabbit_wool": return 214;
+        case "request_for_rare_bait": return 215;
+        case "request_for_rare_pheromone": return 216;
+        case "request_for_red_wine": return 217;
+        case "request_for_rice": return 218;
+        case "request_for_riceball": return 219;
+        case "request_for_roasted_chestnuts": return 220;
+        case "request_for_rooster_feather": return 221;
+        case "request_for_rose_hip": return 222;
+        case "request_for_rosemary": return 223;
+        case "request_for_roses": return 224;
+        case "request_for_round_rock": return 225;
+        case "request_for_ruby": return 226;
+        case "request_for_salmon": return 227;
+        case "request_for_salted_watermelon": return 228;
+        case "request_for_sap": return 229;
+        case "request_for_sapphire": return 230;
+        case "request_for_scarecrow": return 231;
+        case "request_for_seaweed": return 232;
+        case "request_for_sesame": return 233;
+        case "request_for_shadow_flower": return 234;
+        case "request_for_shards": return 235;
+        case "request_for_sheep_wool": return 236;
+        case "request_for_shipping_bin": return 237;
+        case "request_for_silver_axe": return 238;
+        case "request_for_silver_ingot": return 239;
+        case "request_for_silver_ore": return 240;
+        case "request_for_silver_sword": return 241;
+        case "request_for_singing_katydid": return 242;
+        case "request_for_smallmouth_bass": return 243;
+        case "request_for_snail": return 244;
+        case "request_for_snowdrop_anemone": return 245;
+        case "request_for_spell_fruit": return 246;
+        case "request_for_spirit_mushroom_tea": return 247;
+        case "request_for_spring_galette": return 248;
+        case "request_for_strawberries": return 249;
+        case "request_for_strawberries_cream": return 250;
+        case "request_for_striped_bass": return 251;
+        case "request_for_sugar_cane": return 252;
+        case "request_for_sunflower": return 253;
+        case "request_for_sushi_platter": return 254;
+        case "request_for_sweet_potato": return 255;
+        case "request_for_tea": return 256;
+        case "request_for_temple_flower": return 257;
+        case "request_for_thorn_vine": return 258;
+        case "request_for_tidestone": return 259;
+        case "request_for_tilapia": return 260;
+        case "request_for_tomato": return 261;
+        case "request_for_tomato_soup": return 262;
+        case "request_for_trail_mix": return 263;
+        case "request_for_trout": return 264;
+        case "request_for_tuna_sashimi": return 265;
+        case "request_for_turnip": return 266;
+        case "request_for_ultimate_hay": return 267;
+        case "request_for_ultimate_small_animal_feed": return 268;
+        case "request_for_uncommon_bait": return 269;
+        case "request_for_uncommon_pheromone": return 270;
+        case "request_for_underseaweed": return 271;
+        case "request_for_void_stone": return 272;
+        case "request_for_voidite": return 273;
+        case "request_for_walnut": return 274;
+        case "request_for_water_chestnuts": return 275;
+        case "request_for_watermelon": return 276;
+        case "request_for_wild_berry": return 277;
+        case "request_for_wild_grapes": return 278;
+        case "request_for_wild_leek": return 279;
+        case "request_for_wood": return 280;
+        case "request_for_wood_2": return 281;
+        case "request_for_wood_fence": return 282;
+        case "request_for_written_root": return 283;
+    }
+    return 511;
+}
+function mj7_entries(_r) {
+    var _log=global[$ "__quest_log"];
+    if (!is_struct(_log)) _log=global[$ "__questlog"];
+    if (!is_struct(_log)) _log=mj6_get(global[$ "__ari"],"quest_log");
+    if (!is_struct(_log)) {
+        try { _log=QUEST_LOG; } catch (_err7) { _log=undefined; }
+    }
+    if (!is_struct(_log)) return 1;
+    var _active=mj6_get(_log,"active");
+    if (!is_struct(_active)) return 2;
+    var _inner=mj6_get(_active,"inner");
+    var _keys=undefined;
+    try { _keys=_active.keys(); } catch (_no_keys7) { _keys=undefined; }
+    if (!is_array(_keys) && is_struct(_inner)) _keys=variable_struct_get_names(_inner);
+    if (!is_array(_keys)) return 3;
+    var _n=array_length(_keys);
+    if (_n>31) return 4;
+    var _vals=array_create(_n,0);
+    var _sig="";
+    for (var _i=0;_i<_n;_i++) {
+        var _key=_keys[_i];
+        if (!is_string(_key)) return 5;
+        var _record=mj6_get(_inner,_key);
+        if (!is_struct(_record)) {
+            try { _record=_active.get(_key); } catch (_no_record7) { _record=undefined; }
+        }
+        var _stage=mj6_num(mj6_get(_record,"current_stage"),29);
+        var _code=mj7_code(string_lower(_key));
+        _vals[_i]=_code+512*_stage;
+        _sig+=_key+"="+string(_stage)+";";
+    }
+    if (_sig!=_r.qsig7) {
+        _r.qsig7=_sig;
+        _r.qrev7=(_r.qrev7+1) mod 23;
+        _r.qpos7=0;
+    }
+    _r.qdata7=_vals;
+    return 0;
+}
+function mj7_live(_m,_r,_j) {
+    if (mj6_get(_r,"qrev7")==undefined) {
+        _r.qrev7=0; _r.qpos7=0; _r.qsig7=""; _r.qerror7=0;
+    }
+    if (_r.qerror7!=0 && _j mod 10!=0) return false;
+    var _err=6;
+    try { _err=mj7_entries(_r); } catch (_read7) { _err=6; }
+    _r.qerror7=_err;
+    if (_err!=0) { mj6_send(_m,135,_err); return true; }
+    var _count=array_length(_r.qdata7);
+    var _at=_r.qpos7;
+    var _bits=0.0+_count+32*_at;
+    if (_at<_count) _bits+=1024.0*_r.qdata7[_at];
+    if (_at+1<_count) _bits+=16777216.0*_r.qdata7[_at+1];
+    _r.qpos7=(_at+2>=_count)?0:_at+2;
+    mj6_send(_m,112+_r.qrev7,_bits);
+    return true;
+}
+
 function mj6_extra(_m,_r) {
     var _t=floor(_r.tick/12)-1;
     var _j=floor(_t/4);
@@ -4080,10 +4430,12 @@ function mj6_extra(_m,_r) {
         var _still=(_r.prevx66==_m.px && _r.prevy66==_m.py);
         _r.prevx66=_m.px;
         _r.prevy66=_m.py;
+        if (!_still && _j mod 2==0 && mj7_live(_m,_r,_j)) return;
         if (_still) {
             var _half=_r.half67;
             _r.half67=(_half+1) mod 3;
             if (mj67_talk(_m,_r,_half)) return;
+            if (_j mod 3!=2 && mj7_live(_m,_r,_j)) return;
             if (_j mod 2==1) {
                 var _slot67=_r.scan66;
                 _r.scan66=(_slot67+2) mod 48;
@@ -4143,7 +4495,7 @@ function mistria_journal_tick() {
             catch (_probe_error) { _sample = 30; }
         }
     } catch (_player_error) { _sample = 29; }
-    if (!_msg.playing) _rt.total = -1;
+    if (!_msg.playing) { _rt.total = -1; _rt.qrev7=undefined; }
     if (_msg.playing) { try { mj6_extra(_msg,_rt); } catch (_extra_error) { mj6_send(_msg,80, floor(_rt.tick / 12) mod 4); } }
     _msg.seq += _sample;
     if (_sample == _rt.sample && _msg.playing == _rt.active && _msg.px == _rt.px && _msg.py == _rt.py && _rt.tick - _rt.sent < 60) return;
@@ -4154,7 +4506,7 @@ function mistria_journal_tick() {
     _rt.py = _msg.py;
     _rt.sent = _rt.tick;
 }
-mmapi_mod_declare("mistria_journal", "0.6.0");
+mmapi_mod_declare("mistria_journal", "0.7.0");
 if (global[$ "__mistria_journal"] == undefined) {
     global.__mistria_journal = {tick:0, half67:0, talk67:[-1,-1,-1], prevx66:undefined, prevy66:undefined, scan66:0, schema66:"", open_slots:undefined, open_last:array_create(64,-1), open_sweep:0, bagpos:0, sweep:0, lastbag:array_create(64,-1), boxpos:0, box:0, sendplace:true, knownpos:0, total:-1, mapped:-1, epoch:0, masks:array_create(30, 0), serial:10000000000000.0, sample:-1, active:-1, px:0, py:0, sent:0};
     mmapi_register(mistria_journal_tick);

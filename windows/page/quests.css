@@ -1,0 +1,27 @@
+.qhead{display:flex;align-items:center;justify-content:space-between;margin:.5em 0;color:var(--gold);font-size:1.1em}
+.qsplit{display:grid;grid-template-columns:43% 1fr;gap:.65em;height:calc(100dvh - 9em);min-height:150px;overflow-wrap:anywhere}
+.qsplit>div{min-width:0;overflow:auto;padding-bottom:1em}
+.qsplit h3{color:#f1bbf0;text-transform:uppercase;letter-spacing:.07em;font-size:.82em;margin:1em 0 .4em}
+#questlist7 h3:first-child{margin-top:0}
+#questlist7 button{width:100%;text-align:left;margin-bottom:.38em;line-height:1.22;padding:.58em;font-size:.96em}
+#questlist7 .qchosen{background:#53416a;border-color:#ffda87;color:#ffe29e;box-shadow:inset 3px 0 #ffda87}
+.qdetail{border-radius:12px;padding:.8em;background:#312b4e;border:1px solid #574e76}
+.qdetail strong{display:block;font-size:1.14em;color:#fff0ca}
+.qdetail small{display:block}
+.qdetail .qwho{background:none;padding:0;color:#a7dfff;border:0;display:block}
+.qok,.qhead small{color:#85f4d5}
+.qneed{background:#231f39;padding:.45em .6em;border-radius:.5em;margin:.28em 0}
+.qdetail p{font-size:.85em}
+.qhead{margin:.28em 0}
+.qsplit{grid-template-columns:44% 1fr;height:calc(100dvh - 8.45em);gap:.52em}
+#questlist7{padding-bottom:0}
+#questlist7 button{padding:.32em .5em;min-height:36px;margin-bottom:.23em;font-size:.94em}
+.qsplit h3{margin:.54em 0 .25em}
+.qdetail{padding:.6em .7em}
+.qdetail strong{font-size:1.04em}
+.qdetail .qwho{min-height:30px}
+.qdone{color:#95e7cb;text-decoration:line-through;font-size:.9em}
+.qstep{margin-top:.32em}
+.qstep b{color:#ffdc8c}
+@media(max-height:360px){#questlist7 button{min-height:32px;padding:.22em .4em}.qsplit{height:calc(100dvh - 9em)}}
+#questlist7 small{display:block;margin-top:.18em;font-size:.84em}.qwarn{color:#ffcf92}.qneed small{margin-top:.16em;line-height:1.3}.qsplit>div{overscroll-behavior:contain}

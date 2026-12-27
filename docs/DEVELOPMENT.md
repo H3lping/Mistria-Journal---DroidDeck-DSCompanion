@@ -17,6 +17,12 @@ node windows/locations.cjs
 python windows/locations.py
 ```
 
+## Quest data
+
+The game bridge sends compact quest IDs and stage values. Keep the ID mapping in Journal.gml synchronized with guide7.js. The save reader filters item IDs and returns separate quantity maps for quest supplies. The shared name lookup in index.html supports gift and quest aliases. Run the tests after changing any of these tables.
+
+The v0.7.0 distribution retains the earlier Windows bootloader and runtime with the Python 3.12 save reader rebuilt from source. Its release workflow verifies the manifest and checksum, creates a regular release and downloads both assets again for comparison.
+
 ## Windows build
 
 Use Python 3.12, PyInstaller 6.16.0 and the .NET 10 SDK on Windows x64. Check out [MOMI](https://github.com/Garethp/Mods-of-Mistria-Installer) and [DroidDeck Companions](https://github.com/Droid-Deck/DroidDeck-Companions) at the exact MOMI and CATALOG commits in `windows/build.py`. Run `python windows/build.py path/to/momi path/to/catalog`. The package and checksum go to `windows/out/review/`.

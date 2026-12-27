@@ -20,6 +20,16 @@ def clock_fields(g):
     return fields
 
 
+QUEST=set('acorn apple apple_pie archerfish armored_bass axe_silver baked_potato basic_wood basil beet beet_soup bell_berry bell_berry_bakewell_tart blackberry blueberry blueberry_jam bomb breath_of_fire breath_of_spring bristle broccoli bug_pheromone_common bug_pheromone_rare bug_pheromone_uncommon bull_horn burdock_root butter butterfly cabbage carrot caterpillar catfish cauliflower cave_kelp celosia cheese cherry cherry_tart chestnut chili_pepper chrysanthemum clam clay coconut cod coelacanth coffee copper_beetle copper_ingot coral coral_mantis corn cow_milk crab cranberry crocus crystal crystal_berries cucumber daikon_radish deep_earthworm dill dog_treat dragon_forged_bracelet dragon_forged_core dragon_forged_fang dragon_forged_horn dragon_forged_powder dragon_horn_beetle duck_egg duck_mayonnaise earthshroom egg faceted_rock_gem feather fennel fiber fiddlehead fire_crystal fire_wasp firesail_fish fish_bait_common fish_bait_rare fish_bait_uncommon fog_orchid freshwater_eel freshwater_oyster fried_rice frog garlic glass glowberry glowing_mushroom goby gold_ingot golden_butter golden_cookies golden_duck_mayonnaise grilled_corn hard_wood hay haydens_weathervane heather holly honey_deluxe honey_legendary honey_premium horse_hair horseradish ice_block iron_armor iron_ingot lake_trout lantern_moth latte lemon lilac lobster marigold middlemist miners_pickaxe mistril_ingot monster_core monster_fang monster_horn monster_mash monster_powder monster_shell mont_blanc moon_fruit morel_mushroom mullet mushroom_rice net_copper night_queen noodles obsidian onion orange ore_copper ore_diamond ore_emerald ore_gold ore_iron ore_mistril ore_pink_diamond ore_ruby ore_sapphire ore_silver ore_stone oyster_mushroom peach pear peas peat perch pike pineshroom pink_scallop_shell poached_pear pomegranate pomegranate_juice pond_skater potato pudding pumpkin pumpkin_pie queen_berry rabbit_wool really_round_rock red_toadstool red_wine refined_stone rice rice_stalk riceball rockroot rose rose_hip rosemary salmon salted_watermelon sap sealing_scroll seaweed sesame shadow_flower shards sheep_wool shovel_copper shovel_iron silver_ingot singing_katydid smallmouth_bass smoke_moth snail snow_peas snowdrop_anemone sod spell_fruit spirit_mushroom_tea spooky_haybale spring_galette starter_bird_house_red starter_potted_plant starter_scarecrow starter_shipping_box starter_wood_fence stone_loach strawberry striped_bass sugar_cane sunflower sushi_platter sweet_potato sword_corrupted_mistril sword_silver tea temple_flower thorn_vine thyme tidestone tilapia tomato tomato_soup trail_mix trout tuna_sashimi turnip ultimate_hay ultimate_small_animal_feed underseaweed upper_mines_mushroom void_herb void_pearl void_powder void_stone voidite walnut water_chestnut watering_can_iron watermelon wheat wild_berries wild_grapes wild_leek worm written_root'.split())
+STOCK=KEYS|QUEST
+def record(found,key,node):
+    q=next((node[k] for k in ('quantity','count','stack_size','amount','stack_count','item_count','stack_quantity','stack') if k in node),None)
+    if type(q) in (int,float) and q<=0:return
+    if type(q) not in (int,float) or not 1<=q<=999999 or int(q)!=q:q=None
+    if key not in found:found[key]=q
+    elif found[key] is None or q is None:found[key]=None
+    else:found[key]+=q
+
 def inventory(node, found, depth=0):
     if depth>10:return False
     if isinstance(node,list):
@@ -29,8 +39,8 @@ def inventory(node, found, depth=0):
     if not isinstance(node,dict):return False
     if node.get('quantity',node.get('count',1))==0:return True
     key=node.get('item_id',node.get('item',node.get('id')))
-    if isinstance(key,str) and key in KEYS:found.add(key)
-    ok='item_id' in node or (isinstance(key,str) and key in KEYS)
+    if isinstance(key,str) and key in STOCK:record(found,key,node)
+    ok='item_id' in node or (isinstance(key,str) and key in STOCK)
     for field in ('members','items','slots','inventory','contents','storage','item','data','container'):
         if field in node:ok=inventory(node[field],found,depth+1) or ok
     return ok
@@ -58,8 +68,8 @@ def chests(node,found,stats,room=False,explicit=False,depth=0,group=False):
     if explicit:stats['tagged']+=1
     if explicit or group:
         key=node.get('item_id',node.get('item',node.get('id')))
-        if isinstance(key,str) and key in KEYS and (explicit or 'item_id' in node):
-            if node.get('quantity',node.get('count',1))!=0:found.add(key)
+        if isinstance(key,str) and key in STOCK and (explicit or 'item_id' in node):
+            if node.get('quantity',node.get('count',1))!=0:record(found,key,node)
             seen=True
         if 'item_id' in node:seen=True
     for k,v in node.items():
@@ -106,7 +116,7 @@ def decode(path):
     if count>50000:raise ValueError()
     fields={}
     stats=dict(tagged=0,groups=0,slots=0)
-    pockets=set();storage=set();bag_ok=chest_ok=False
+    pockets={};storage={};bag_ok=chest_ok=False
     places={}
     crops=None
     for _ in range(count):
@@ -134,6 +144,8 @@ def decode(path):
     out=result('Save read',path.name,None,crops)
     out['Area']=next((places[k] for k in (b'player',b'header',b'gamedata') if places.get(k) is not None),None)
     out.update(Scan=stats,Pockets=sorted(pockets) if bag_ok else None,Chests=sorted(storage) if chest_ok else None,Full=True)
+    out['QuestBag']={k:v for k,v in pockets.items() if k in QUEST and v}
+    out['QuestChest']={k:v for k,v in storage.items() if k in QUEST and v}
     out['Clock']=dict(list(fields.items())[:24])
     return out
 

@@ -9,11 +9,19 @@
 | Game version | 1.0.9 (Modified with Journal) |
 | Compatibility tool | Proton 11 ARM64 |
 | DroidDeck version | v0.9 release and earlier Preview 0.8.0085 (7073a22) |
-| Companion | v0.6.1 based on Lab 6.19 with the Lab 6.18 startup fix |
+| Companion | v0.7.0 Windows, based on v0.7 Lab 4 with revised chest matching |
 
 Earlier Thor observations include 34 room names, 54 matching donations on the test farm, a salmon leaving the hotbar and inferred conversations for Reina and Celine. These counts describe one farm. Lab 6.11 browser tests covered navigation, following, manual browsing and return to player. Simulated flags changed independently of the map.
 
-## Stable release verification
+## v0.7.0 verification
+
+Handheld photos confirmed live quest lists and stage changes in development. A tester reported inconsistent chest results for Hay and Breath of Spring. The updated lookup and presentation have **not yet been verified on the device**.
+
+Automated checks cover 283 guide entries, live quest changes and removal, empty and unavailable journals, saved stack amounts, item aliases, unknown counts, partial supplies and conflicting farms. The [showcase](README.md#showcase) uses illustrative data.
+
+For a five-Hay request, check a chest containing six Hay. An available saved count should show six. A saved match without a count should still name the chest. Check Breath of Spring separately. Verify that a fresh live reading takes priority and that an older saved count is never added to the live stack.
+
+## v0.6.1 history
 
 On DroidDeck v0.9, Lab 6.17 could show a black screen after the preparation console closed. Helping confirmed that Lab 6.18 started normally from game mode with Proton 11 ARM64. Both executables in v0.6.1 match that build byte for byte. Helping reviewed the Lab 6.19 map artwork.
 

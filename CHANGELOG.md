@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 · Windows · 27 December 2026
+
+- Added a split journal for 57 story quests and 226 requests. Select a requester to open their profile.
+- Added quest material checks for reported inventory slots, live chests and saved supplies. Expanded saved matching by 35 IDs, including Hay and Breath of Spring. Saved matches remain visible without a count.
+- Added sample screenshots and linked the complete atlas from the README.
+
 ## v0.6.1 · Windows · 26 December 2026
 
 First stable Windows package. Runs the mod helper silently to address the DroidDeck game-mode black screen. Updates map terrain and landmarks, including the Beach lighthouse, and keeps the map controls compact.

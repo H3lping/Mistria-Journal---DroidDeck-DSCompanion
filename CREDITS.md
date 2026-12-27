@@ -8,6 +8,10 @@
 
 ## Guide data
 
+- [Mistria Codex game data](https://github.com/TheGrumpyMouse/mistria-codex/tree/b68138e/sources/game) for quest IDs, request materials, rewards, crop categories and festival dates. This CC0 compilation references game version 1.0.0. Later game builds may differ.
+- [Fields of Mistria Wiki quests](https://fieldsofmistriagame.wiki/wiki/Quests) and [Fields of Mistria Database tasks](https://www.fieldsofmistriadb.com/tasks/) for story objectives and materials.
+- The README images are captures of the Journal interface using simulated data. The atlas collects original companion maps.
+
 - [Mistria Codex](https://github.com/TheGrumpyMouse/mistria-codex/blob/main/DATA-LICENSE.md) for museum membership, availability and item identifiers. Its compilation is offered under CC0. This does not grant rights to game assets.
 - [Mistria Guide](https://mistriaguide.com/wiki/characters/) for character profiles, birthdays and gift preferences.
 - [Fields of Mistria Wiki](https://fieldsofmistria.wiki.gg/) for acquisition details.

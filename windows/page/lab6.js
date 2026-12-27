@@ -3,6 +3,7 @@ const rooms6="Abandoned Mines|Abandoned Pit|Adeline’s bedroom|Adeline’s offi
 const region6=[10, 10, 16, 16, -1, 17, 21, 21, 21, 21, 2, 2, 19, 19, 19, -1, 32, 22, 22, 22, 5, 18, -1, 10, -1, 3, 16, 16, 16, 15, 0, -1, 18, 18, 25, 8, 25, 18, 17, 17, 14, 14, 0, 0, 0, 18, 16, 16, 17, 0, 0, 24, 10, 23, 4, 4, 11, 11, 11, 11, 11, 11, 11, -1, 17, -1, -1, -1, -1, 0, 0, 0, 7, 13, 1, -1, -1, 6, 12, 20]
 let stream6,showDetails6=false
 function reset6(){
+ reset7()
  stream6={schema:[],spouse68:0,named68:false,signals:[],signalChange:"",manual:new Map(),raw:[],learned:new Map(),pair:0,table:0,id84:null,changes:[],storage:null,loc:[],why:[],farmSource:0,friends:[],known:[],boxes:new Map(),rooms:new Map(),seen:new Map(),pos:null,errors:0,farm:null,date:null,held:null}
 }
 reset6()
@@ -29,6 +30,7 @@ function read6(m){
  const z=-m.px-1000000
  if(z<0){s.pos=[m.px,m.py];return false}
  const rawTag=Math.floor(z/65536),tag=rawTag===82||rawTag===83?44:rawTag,v=z%65536+m.py*65536
+ if(tag>=112&&tag<=135&&m.py>=0&&m.py<8388608)return read7(tag,v)&&tab===5
  if(tag>111||m.py<0||m.py>=8388608)return false
  if(tag>=103&&tag<=105){
   let update=false
@@ -200,7 +202,7 @@ function summary6(){
  const d=s.date,dayText=d==null?(s.candidate!=null?'Date candidate':saved6()?.Date!=null?'Saved date':'Unverified'):['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d%7]+' · '+seasons[Math.floor(d%112/28)]+' '+(d%28+1)+' · Y'+(Math.floor(d/112)+1)
  const farm=s.farm?(farmConflict6()?'Different save · isolated':snap?.Slot?'ID matches filename':'ID detected'):'Unverified'
  const row=(a,v)=>'<div class=row><b>'+a+'</b><span>'+v+'</span></div>'
- return row('v0.6.1 · Live checks',s.table>=3?people.filter((_,i)=>s.raw[i]!=null||s.loc[i]!=null).length+'/34 IDs · '+count+' direct':count+'/34 areas · '+s.friends.filter(Boolean).length+' profiles')+
+ return row('v0.7.0 · Live checks',s.table>=3?people.filter((_,i)=>s.raw[i]!=null||s.loc[i]!=null).length+'/34 IDs · '+count+' direct':count+'/34 areas · '+s.friends.filter(Boolean).length+' profiles')+
  row('Pockets / storage',(b?b.filter(x=>x!==undefined).length+'/'+b.length+' slots':s.seen.has(43)?'Pockets missing':'Waiting')+' · '+(boxes?(s.boxes.has(63)?'Open chest':boxes+' chest'+(boxes===1?'':'s')):'Chests unverified'))+
  row('Held item',s.held?item6(s.held):'Unverified')+row('Calendar / farm',dayText+' · '+farm)+
  row('Donation IDs',status52())+row('Gift records',s.known.filter(Boolean).length+'/34 · '+s.errors+' read errors')
@@ -245,7 +247,7 @@ function coverage61(){
  const info=['Villager','Player','Location','Inventory'].map((title,i)=>title+' · '+(s.schema.slice(i*6,i*6+6).join('').trim()||'Waiting')).join('<br>')
  const diag='<div style="overflow-wrap:anywhere"><small>'+info+'</small></div>'
  const talked=people.filter((_,i)=>talk67(i).startsWith('Talked today')).map(p=>p[0])
- return '<b>v0.6.1 · Storage and relationships</b>'+lookup+probe+
+ return '<b>v0.7.0 · Storage and relationships</b>'+lookup+probe+
  '<div><small>'+fields.join(' · ')+'</small></div>'+
  '<div><small>Talked today · '+(talked.join(', ')||'None detected')+'</small></div>'+
  '<div><small>Daily counter · '+s.signals.filter(x=>x>=3).length+'/34 direct · Spouse flag · '+(['Unknown','No','Yes'][s.spouse68])+'</small></div>'+

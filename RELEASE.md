@@ -1,19 +1,15 @@
-# Mistria Journal v0.6.1 for Windows
+# Mistria Journal v0.7.0 for Windows
 
-Tested on AYN Thor Max with DroidDeck v0.9 and Proton 11 ARM64 using the Windows Steam release of Fields of Mistria 1.0.9 (App ID 2142790). The game displays “Modified” while the Journal mod is active. Earlier testing used DroidDeck Preview 0.8.0085 (7073a22).
+Open **Quests** on the lower screen to browse active Story Quests and Requests. Select a row to see the objective, requester, reported stages, materials, available rewards and festival dates. Both panes scroll independently.
 
-- Launch directly from DroidDeck. The silent mod helper fixes the black screen reported after the console closed.
-- Browse ten illustrated maps, follow your current area, locate villagers by building and tap Find me to return.
-- Check daily conversations and gifts, hotbar items and museum donations. The HUD stays on the top screen.
+- Covers 57 story entries and 226 requests. The guide includes objectives and material totals. The active list and stage readings come from the running game.
+- Compare pocket and chest supplies for 248 quest item IDs, including Hay and Breath of Spring. Saved matches use the same name lookup as Villagers. Unknown quantities remain visible.
+- Saved counts can lag behind play. Live chest access is partial. Previously deposited materials and shipped crops cannot be inferred from current stock.
 
 ## Install or upgrade
 
-Close the game. Import **Mistria-Journal-v0.6.1-Windows.ddcompanion** through Companion → Packages → All companions, then enable it and launch normally. Leave the archive intact. First setup downloads the pinned Microsoft .NET runtime and requires room for a temporary game copy. No Windows launch option is needed.
+Close the game. Import **Mistria-Journal-v0.7.0-Windows.ddcompanion** through Companion → Packages → All companions. Enable it for Fields of Mistria and launch normally. Keep the archive intact. First setup downloads the pinned .NET runtime and needs space for a temporary game copy.
 
-[Setup and Linux migration](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/v0.6.1/README.md#setup) · [Map gallery](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/v0.6.1/docs/maps.png) · [Test record](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/v0.6.1/TESTING.md)
+Development setup · AYN Thor Max, DroidDeck v0.9, Proton 11 ARM64 and the Windows Steam build of Fields of Mistria 1.0.9 (Modified). Earlier builds were tested on the handheld. The final chest changes have passed simulated tests and await hardware confirmation.
 
-Maps are illustrative. Asterisks indicate inferred interactions. Chest matches can reflect an earlier save. The separate [Linux preview](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/tag/v0.5.0-preview.1) remains available.
-
-**Package size** 9,338,770 bytes
-
-**SHA-256** `e17187ffbbd4ebc05da0c36e4296cf74c398576bcc2df321c1c7826ab835755d`
+[Showcase and setup](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion#showcase) · [Map atlas](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/main/docs/maps.png) · [Testing](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/main/TESTING.md)

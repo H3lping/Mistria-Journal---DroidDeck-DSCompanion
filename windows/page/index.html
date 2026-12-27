@@ -28,11 +28,11 @@ header{gap:0}header strong{margin-right:auto}
 .bagGift{background:#70edb4}.boxGift{background:#81ceff}.bothGift{background:#ffda66}
 .gift .reserve{border-top:1px solid #101a2755;padding-top:.22em}
 .mini{margin-top:.35em;align-items:center}.mini .gift{font-size:.86em;padding:.27em .55em}
-</style><link rel=stylesheet href="map.css">
+</style><link rel=stylesheet href="quests.css"><link rel=stylesheet href="map.css">
 <header><strong><img src="icon.png" alt="MJ" style="width:1.75em;height:1.75em;vertical-align:middle"> Mistria Journal</strong><span id=warn></span><div class=step><button onclick="shiftDay(-1)">‹</button><button id=date onclick="calendar()" class=gold></button><button onclick="shiftDay(1)">›</button></div><button aria-label="Settings and checks" id=gear onclick="go(tab===4?previous:4)">⚙</button></header>
 <nav id=tabs></nav><main id=panel></main>
-<script src="/droiddeck/bridge.js"></script><script src="check.js"></script><script src="lab6.js"></script><script src="live.js"></script><script src=sync.js></script><script src=data.js></script><script src=places.js></script><script src=routes.js></script><script src=map.js></script><script>
-const sets=books.map(b=>b[2]),titles=['Today','Villagers','Museum','Map'],key='mistria-journal-2',el=id=>document.getElementById(id),panel=el('panel')
+<script src="/droiddeck/bridge.js"></script><script src="check.js"></script><script src="guide7.js"></script><script src="quests.js"></script><script src="lab6.js"></script><script src="live.js"></script><script src=sync.js></script><script src=data.js></script><script src=places.js></script><script src=routes.js></script><script src=map.js></script><script>
+const sets=books.map(b=>b[2]),titles=['Today','Villagers','Museum','Map','Quests'],key='mistria-journal-2',el=id=>document.getElementById(id),panel=el('panel')
 let state={destination:-1,date:0,autoDate:true,autoMuseum:true,donated:[],pins:[]},tab=0,opened=-1,detail='',all=true,missing=false,sorting=false,cal=false;
 try{let saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('mistria-journal-1'));for(let k in state)if(saved?.[k]!=null)state[k]=saved[k]}catch{}
 const day=()=>state.autoDate&&date6()!=null?date6():((state.date%112)+112)%112,season=()=>Math.floor(day()/28),num=()=>day()%28+1
@@ -44,8 +44,12 @@ function manual(i){state.date=i;state.autoDate=false;draw()}
 function shiftDay(n){manual(day()+n);draw(true)}
 function choose(i){state.autoDate=false;state.date=i;cal=false;draw(true)}
 function mark(k,id){if(k==="donated"&&state.autoMuseum&&(live52||saved6()?.Crops)){go(4);return}let a=state[k];if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);draw()}
+function supplyKeys(n,exact){
+ const normalized=n.toLowerCase().replaceAll("'",'').replace(/[^a-z0-9]+/g,'_')
+ return [...new Set([exact,catalog[n]?.[0],giftIDs[n],normalized].filter(Boolean))]
+}
 function matches(list,n){
- return !!list&&(list.includes(catalog[n]?.[0]||giftIDs[n])||list.includes(n.toLowerCase().replaceAll("'",'').replace(/[^a-z0-9]+/g,'_')))
+ return !!list&&supplyKeys(n).some(id=>list.includes(id))
 }
 function stock(n){
  const a=source6(n,true),b=source6(n,false)
@@ -126,14 +130,19 @@ function today(m,s,gap){
 function draw(reset=false){
 let y=reset?0:panel.scrollTop,s=season(),d=num(),m=seasons[s],html='',gap=p=>(seasons.indexOf(p[1])*28+p[2]-1-day()+112)%112
 try{localStorage.setItem(key,JSON.stringify(state))}catch{el('warn').textContent='Session only'}
-el('date').textContent=(state.autoDate&&date6()!=null?'↻ ':'')+m+' '+d+' ▾';el('tabs').innerHTML=titles.map((t,i)=>btn(t,'go('+i+')',tab===i&&!cal?'active':'')).join('')
+el('date').textContent=(state.autoDate&&date6()!=null?'↻ ':'')+m+' '+d+' ▾';el('tabs').innerHTML=titles.map((t,i)=>btn(t,'go('+(i===4?5:i)+')',tab===(i===4?5:i)&&!cal?'active':'')).join('')
 el('gear').className=tab===4?'active':'';if(cal)html='<div class=row>'+dateControls()+btn('Close','calendar()')+'</div><div class="pad season">'+seasons.map((x,i)=>btn(x,'manual('+i+'*28+num()-1)',s===i?'active':'')).join('')+'</div><div class=pad>'+Array.from({length:28},(_,i)=>btn(i+1,'choose('+(s*28+i)+')',i+1===d?'active':'')).join('')+'</div>'
+else if(tab===5)html=questPage7()
 else if(tab===3)html=liveRow()+mapPage()
 else if(tab===4)html=liveRow()+'<div id="hotbar614">'+supplies6("pockets")+'</div>'+syncInfo()+'<details '+(showDetails6?'open':'')+' ontoggle="if(this.isConnected)showDetails6=this.open"><summary style="padding:12px 4px;color:#ffe2a3">Diagnostics</summary><div id=scan5>'+report5()+'</div>'+supplies6("chests")+'<section id="detail6">'+details6()+'</section>'+report()+'</details>'+'<p class=dim>Helping · Code by ChatGPT / Codex<br>Data · Mistria Codex, Mistria Guide and Fields of Mistria Wiki</p>'
 else if(person>=0)html=profile(people[person])
 else if(tab===0)html=today(m,s,gap)
 else if(tab===1)html='<div class=row><h2>Villagers · '+(all?people.length:m)+'</h2>'+btn(all?m+' birthdays':'All A–Z','all=!all;draw(true)')+'</div><small>'+stockInfo()+'</small><div class=grid style="margin-top:.5em">'+(all?people:people.filter(p=>p[1]===m).sort((a,b)=>a[2]-b[2])).map(friend).join('')+'</div>'
 else html=(probeCount!=null?'<div class=probe>Live museum · '+probeCount+' flagged · '+(state.autoMuseum&&live52?'Live checklist':state.autoMuseum&&saved6()?.Crops?'Checks from save':'Manual checks')+'</div>':'')+museum(s)
-panel.innerHTML=html;panel.scrollTop=y;mountMap()}
+const list7=el('questlist7'),old7=list7&&!reset?list7.scrollTop:0
+const prev7=el('qdetail7'),y7=prev7?.scrollTop||0
+panel.innerHTML=html;const cur7=el('qdetail7')
+if(!reset&&cur7&&prev7&&prev7.dataset?.quest===cur7.dataset?.quest)cur7.scrollTop=y7
+if(el('questlist7'))el('questlist7').scrollTop=old7;panel.scrollTop=y;mountMap()}
 draw();bindReader()
 </script></html>
