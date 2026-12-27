@@ -1,0 +1,3 @@
+windows/out/
+__pycache__/
+*.pyc

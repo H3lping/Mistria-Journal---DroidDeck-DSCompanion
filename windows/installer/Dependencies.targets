@@ -1,0 +1,14 @@
+<Project>
+  <!-- Only the script staging engine and its parser. No image or mod archive pipeline. -->
+  <PropertyGroup>
+    <Lib>$(MomiRoot)/ModsOfMistriaInstallerLib</Lib>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Lib)/Seam/*.cs;$(Lib)/Utils/Toml.cs;$(Lib)/Utils/PathSafety.cs" />
+    <EmbeddedResource Include="$(Lib)/Seam/Payload/seams.toml" LogicalName="Seam/Payload/seams.toml" />
+    <EmbeddedResource Include="$(Lib)/Seam/Payload/mmapi/*.gml" LogicalName="Seam/Payload/mmapi/%(Filename)%(Extension)" />
+    <PackageReference Include="Tomlyn" Version="2.10.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "name": "Mistria Journal - Windows",
+  "author": "Helping",
+  "id": "mistria-journal-win-lab",
+  "version": "0.6.1",
+  "games": [
+    {
+      "steam": 2142790
+    }
+  ],
+  "page": "page/index.html",
+  "permissions": [
+    "game-files:read"
+  ],
+  "link": {
+    "listen": "tcp://127.0.0.1:26791",
+    "framing": "lines",
+    "token": true
+  },
+  "install": {
+    "files": [
+      {
+        "from": "game/MJ",
+        "to": "MJ"
+      }
+    ],
+    "exe": {
+      "replace": "FieldsOfMistria.exe",
+      "with": "MJ/JournalLauncher.exe"
+    },
+    "downloads": [
+      {
+        "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip",
+        "sha256": "d1259eddbd6dcbceee3ec848373bbd22dffc49961807fea1912e2da29ce61e74",
+        "unzip": true,
+        "to": "MJ/runtime"
+      }
+    ]
+  },
+  "icon": "page/icon.png"
+}

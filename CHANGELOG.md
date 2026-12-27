@@ -1,8 +1,16 @@
 # Changelog
 
+## v0.6.1 · Windows · 26 December 2026
+
+First stable Windows package. Runs the mod helper silently to address the DroidDeck game-mode black screen. Updates map terrain and landmarks, including the Beach lighthouse, and keeps the map controls compact.
+
+## v0.6.0 · Windows prerelease (Lab 6.17)
+
+Adds the Windows launcher, live area and clock, room-level villager locations, daily interaction indicators, live hotbar and museum readings, eight additional regional maps, updated Town geography and collapsible diagnostics. The Linux preview remains separate.
+
 ## v0.5.0-preview.1 · Linux
 
-Added illustrated valley and town maps, pan and zoom, a persistent destination flag, partial villager schedule estimates and area links from museum items. Experimental saved-area detection uses recognized room names. [Preview notes](downloads/v0.5.0-preview.1.md)
+Added illustrated valley and town maps, pan and zoom, a persistent destination flag, partial villager schedule estimates and area links from museum items. Experimental saved-area detection uses recognized room names. [Preview notes](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/blob/main/downloads/v0.5.0-preview.1.md)
 
 ## v0.4.0-preview.4 · Linux
 

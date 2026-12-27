@@ -2,11 +2,11 @@
 
 [Project overview](README.md)
 
-**OpenAI’s ChatGPT (Codex) generated the companion code, Linux reader and documentation.** The manifest credits Codex.
+**OpenAI’s ChatGPT (Codex) generated the companion code, Linux reader and documentation.** The Windows manifest credits Helping.
 
 **Helping** created and maintains Mistria Journal, sets feature priorities, coordinates hardware testing and decides what to release.
 
-## Linux preview data
+## Guide data
 
 - [Mistria Codex](https://github.com/TheGrumpyMouse/mistria-codex/blob/main/DATA-LICENSE.md) for museum membership, availability and item identifiers. Its compilation is offered under CC0. This does not grant rights to game assets.
 - [Mistria Guide](https://mistriaguide.com/wiki/characters/) for character profiles, birthdays and gift preferences.
@@ -22,7 +22,7 @@
 
 Guide data can change. Report discrepancies with a game version and source. Credit new data, artwork and dependencies individually before distribution.
 
-Mistria Journal is an unofficial fan project with no affiliation with or endorsement by NPC Studio, DroidDeck, AYN or OpenAI. No project license has been chosen.
+Mistria Journal is an unofficial fan project with no affiliation with or endorsement by NPC Studio, DroidDeck, AYN or OpenAI. See the [MIT license](LICENSE) and separate dependency notices.
 
 ## Save reader research
 
@@ -30,6 +30,11 @@ Mistria Journal is an unofficial fan project with no affiliation with or endorse
 - [Fields of Mistria Progress Tracker](https://mistria.app/) for save field and item key references.
 - [DroidDeck](https://github.com/Droid-Deck/DroidDeck) for launch and companion transport documentation.
 
-## Map preview
+## Map artwork
 
 ChatGPT (Codex) created the original town and valley illustrations for Mistria Journal. Geography, room mappings and partial schedule facts were adapted from [Mistria Codex](https://github.com/TheGrumpyMouse/mistria-codex). NPC Studio’s in-game map artwork is not included.
+
+
+## Windows integration and regional maps
+
+The Windows package includes notices for MOMI and MMAPI under game/MJ/notices. See [MOMI](https://github.com/Garethp/Mods-of-Mistria-Installer) for the installer project. Microsoft supplies the .NET runtime download. Regional illustrations were generated from original drawing code using gameplay references, [location descriptions](https://fieldsofmistria.wiki.gg/) and [map references](https://techraptor.net/gaming/guides/fields-of-mistria-map-and-locations). Helping supplied gameplay feedback and device tests.

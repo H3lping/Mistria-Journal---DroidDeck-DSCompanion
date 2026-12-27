@@ -1,55 +1,34 @@
-# Mistria Journal for DroidDeck · Linux
+# Mistria Journal for DroidDeck
 
-**v0.5.0 Preview 1 · Native Linux build of Fields of Mistria · Steam app 2142790**
+**v0.6.1 · Windows Steam build of Fields of Mistria · Proton 11 ARM64 · AYN Thor Max**
 
-> **Upgrading?** Replace the old Steam launch option with the [guarded command below](#install-and-set-steam-launch-options). It lets Steam start the game directly if the script is absent or unreadable.
+[Download Mistria Journal for Windows](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.6.1/Mistria-Journal-v0.6.1-Windows.ddcompanion) · [Checksum](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases/download/v0.6.1/Mistria-Journal-v0.6.1-Windows.ddcompanion.sha256) · [Release notes](RELEASE.md)
 
-[Download Preview 1 for Linux](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/raw/main/downloads/Mistria-Journal-v0.5.0-preview.1-Linux.ddcompanion) · [Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases) · [Testing and troubleshooting](TESTING.md) · [Changelog](CHANGELOG.md)
+Tested on AYN Thor Max with DroidDeck v0.9 and Proton 11 ARM64 using the Windows Steam release of Fields of Mistria 1.0.9 (App ID 2142790). The game displays “Modified” while the Journal mod is active. Earlier testing used DroidDeck Preview 0.8.0085 (7073a22).
 
-Mistria Journal puts an interactive map, birthdays, gift ideas and missing museum donations on the lower touchscreen. The entire game HUD stays on the top screen.
+Mistria Journal puts the map, villagers, birthdays, gifts and museum checklist on the lower touchscreen. The game HUD stays on top.
 
-**Tested on an AYN Thor Max with DroidDeck Preview.** Earlier builds read the saved date, pocket items and museum progress. This map preview has passed simulated tests. Touch navigation and saved-area detection still need hardware testing. Use the native Linux game build. Windows and Proton are outside this preview’s scope.
+## Setup
 
-## Explore the map
+1. Close the game. Select the Windows Steam build and Proton 11 ARM64 in DroidDeck. Disable the older Linux companion and remove only its journal-specific launch wrapper if previously configured. Preserve unrelated Steam options.
+2. Choose the Windows .ddcompanion asset from [Releases](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/releases). Keep the file packaged. Open Companion → Packages → All companions and import it.
+3. Enable Mistria Journal for Fields of Mistria and launch normally. The first setup needs the runtime download and temporary disk space for the game copy.
+4. Load a farm. Open Map and check that the live area matches the upper screen. Use Find me to resume following after browsing.
 
-![Original illustrated valley background](companion/page/valley.png)
-
-Tap **Map** to explore the valley. Switch to **Town** for a closer view, use **+** and **−** to zoom, drag to pan and tap **Fit** to reset. Tap a landmark to pin it or browse missing seasonal donations nearby. Tap the center button to look up a friend or change the hour.
-
-The two maps are original illustrations. Friend positions are fair-weather schedule estimates with partial coverage for 24 of 34 profiles. The saved marker shows a recognized area from the newest save. Live player and NPC movement is unavailable.
-
-## Install and set Steam launch options
-
-1. Fully exit Fields of Mistria. Download **`Mistria-Journal-v0.5.0-preview.1-Linux.ddcompanion`** using the download link above or the release assets. Leave it packaged. GitHub’s automatic source archives are for development.
-2. Place the file in `Download/DroidDeck/Companions/`. In DroidDeck Preview, open **Companion → Packages → All companions**, import the file and enable it for Fields of Mistria. Allow game file reads.
-3. Use the **native Linux game**. In Steam, open **Library → Fields of Mistria → Properties → General → Launch Options**. Keep a copy of any existing options. Replace the old journal line with this single line.
-
-```sh
-sh -c 'if [ -r ./mj-start.sh ]; then exec sh ./mj-start.sh "$@"; else exec "$@"; fi' -- %command%
-```
-
-4. Launch from Steam through DroidDeck. Open the companion and tap **⚙**. Look for **Linux reader**, **Save read** and the expected saved date. The Linux environment needs Python 3 for save tracking.
-
-If the script is missing, Steam starts normally without automatic tracking. Re-enable the package with the game closed, then check **⚙ → Run check** for OK beside both files. Restore your previous options if uninstalling permanently.
+No Windows launch options or desktop steps are needed. The package keeps the Windows lab ID for upgrades. With the game closed, import the new package and check Settings → Diagnostics for v0.6.1. The mod helper now runs without a console window to prevent the black screen seen during launch. Disable the companion with the game closed to return to normal startup. The [older native Linux setup](docs/LINUX-0.5.md) has separate instructions.
 
 ## Using the journal
 
-| View | What to try |
-| --- | --- |
-| Today | Tap the next birthday for gift ideas. See missing donations available this season. Year-round entries stay in Museum, even when starred. |
-| Friends | Tap any of 34 profiles to see 10 loved and 20 liked gifts. Green means pocket, blue means chest and yellow means both. Watch for the museum reminder before giving one away. |
-| Museum | Browse 409 entries in 82 sets across Flora, Fish, Insects and Archaeology. Green marks donated items. Yellow marks saved items ready to donate. Tap a name for tips. |
-| Map | Jump from friend profiles and museum tips to mapped locations. Select the museum to open Ready to donate. |
-| ⚙ | Check the selected save, inspect inventory matches and switch date and museum tracking independently. Tap the header date to return to Auto after browsing manually. |
+[View all ten maps](docs/maps.png) · [Report a problem](https://github.com/H3lping/Mistria-Journal---DroidDeck-DSCompanion/issues)
 
-**Save tracking is experimental.** The reader follows the most recently modified matching save across all farms. Unsaved pickups, donations and date changes won't appear. An unverified chest or missing highlight cannot prove you lack an item. Manual tracking remains available.
+![Illustrated valley overview](windows/page/valley.png)
 
-The reader writes a small local status file in the game folder. It leaves saves untouched and does not handle cloud sync. Please omit saves, status files and identifying details from public reports.
+- **Today** shows the calendar, birthdays and seasonal collection suggestions.
+- **Villagers** shows reported rooms, friendship points and daily gift and conversation status. An asterisk marks an inference from availability flags. Saved chest matches can lag behind gameplay.
+- **Museum** tracks donations and supports saved or manual fallback when a complete live checklist is unavailable.
+- **Map** opens the reported area. Tap an exit to browse, Valley for the overview or Find me to follow again. Locations indicate a room or area. Manual hours use schedule estimates.
+- **Settings** keeps technical information under Diagnostics.
 
-## Project
+See [Features](docs/FEATURES.md), [Testing and troubleshooting](TESTING.md), [Development](docs/DEVELOPMENT.md), [Changes](CHANGELOG.md), [Roadmap](ROADMAP.md), [Tasks](TODO.md) and [Credits](CREDITS.md).
 
-**Helping** created and maintains the project, directs features, tests on hardware and handles releases. **OpenAI’s ChatGPT (Codex) generated the companion code, Linux reader and documentation.**
-
-[Source](companion/) · [Development](docs/DEVELOPMENT.md) · [Features](docs/FEATURES.md) · [Roadmap](ROADMAP.md) · [Credits and data sources](CREDITS.md)
-
-Unofficial fan project. No project license has been selected.
+Helping maintains and tests the project. OpenAI’s ChatGPT (Codex) generated code and documentation. This unofficial fan project is distributed under the [MIT license](LICENSE) with separate third-party notices.
